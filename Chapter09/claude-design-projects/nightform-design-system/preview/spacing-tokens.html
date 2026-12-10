@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 160px;
+    justify-content: center;
+  }
+  .scale {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .token {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .bar {
+    background: rgba(228,224,216,0.12);
+    border-radius: 2px;
+    width: 24px;
+  }
+  .token-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(228,224,216,0.30);
+    text-align: center;
+  }
+  .token-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(228,224,216,0.20);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="scale">
+    <div class="token">
+      <div class="bar" style="height:4px;"></div>
+      <div class="token-label">1</div>
+      <div class="token-val">4px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:8px;"></div>
+      <div class="token-label">2</div>
+      <div class="token-val">8px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:12px;"></div>
+      <div class="token-label">3</div>
+      <div class="token-val">12px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:16px;"></div>
+      <div class="token-label">4</div>
+      <div class="token-val">16px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:24px;"></div>
+      <div class="token-label">5</div>
+      <div class="token-val">24px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:32px;"></div>
+      <div class="token-label">6</div>
+      <div class="token-val">32px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:48px;"></div>
+      <div class="token-label">7</div>
+      <div class="token-val">48px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:64px;"></div>
+      <div class="token-label">8</div>
+      <div class="token-val">64px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:80px; opacity:0.6;"></div>
+      <div class="token-label">9</div>
+      <div class="token-val">96px</div>
+    </div>
+    <div class="token">
+      <div class="bar" style="height:96px; opacity:0.4;"></div>
+      <div class="token-label">10</div>
+      <div class="token-val">128px</div>
+    </div>
+  </div>
+</body>
+</html>

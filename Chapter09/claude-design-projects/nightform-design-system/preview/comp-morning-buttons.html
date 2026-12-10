@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    min-height: 200px;
+    justify-content: center;
+  }
+  .buttons {
+    display: flex;
+    gap: 0;
+    border: 0.5px solid rgba(228,224,216,0.10);
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: rgba(228,224,216,0.50);
+    padding: 14px 24px;
+    cursor: pointer;
+    transition: opacity 200ms ease-out;
+    border: none;
+    background: transparent;
+    border-right: 0.5px solid rgba(228,224,216,0.10);
+    position: relative;
+  }
+  .btn:last-child { border-right: none; }
+  .btn:hover { opacity: 0.75; color: rgba(228,224,216,0.80); }
+  .btn:active { opacity: 0.55; }
+  .btn.active {
+    color: #E4E0D8;
+    background: rgba(228,224,216,0.05);
+  }
+  .cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: #0A0E1A;
+    background: #EDE8DC;
+    padding: 14px 32px;
+    border-radius: 0;
+    cursor: pointer;
+    border: none;
+    transition: opacity 200ms ease-out;
+  }
+  .cta:hover { opacity: 0.75; }
+  .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(228,224,216,0.22);
+    text-align: center;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="col">
+    <div class="buttons">
+      <button class="btn active">Train Hard</button>
+      <button class="btn">Moderate</button>
+      <button class="btn">Rest</button>
+    </div>
+    <div class="meta">Morning decision tap targets — JetBrains Mono 11px caps · 0px radius</div>
+  </div>
+  <div class="col">
+    <button class="cta">Start your protocol</button>
+    <div class="meta">Primary CTA — Moonlight bg · Midnight text · 0px radius</div>
+  </div>
+</body>
+</html>

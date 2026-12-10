@@ -1,0 +1,56 @@
+{
+  "name": "projects/4335612979121344590",
+  "projectId": "4335612979121344590",
+  "title": "PromptVault - Prompt Library Manager",
+  "visibility": "PRIVATE",
+  "projectType": "PROJECT_DESIGN",
+  "origin": "STITCH",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "DARK",
+    "font": "INTER",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#6366f1"
+  },
+  "designSystem": {
+    "name": "assets/411959ed4a0641d4943ead52e4dc4f4b",
+    "displayName": "PromptVault Core"
+  },
+  "screens": {
+    "dashboard": {
+      "id": "b44cab06788c422e96667d667e72c63b",
+      "sourceScreen": "projects/4335612979121344590/screens/b44cab06788c422e96667d667e72c63b",
+      "title": "PromptVault Dashboard",
+      "width": 2560,
+      "height": 2374
+    },
+    "browse-library": {
+      "id": "af828a955a474495acc651cd8c743382",
+      "sourceScreen": "projects/4335612979121344590/screens/af828a955a474495acc651cd8c743382",
+      "title": "Browse Library",
+      "width": 2560,
+      "height": 2048
+    },
+    "prompt-detail": {
+      "id": "67726a26c649432ca35eb20193f528bc",
+      "sourceScreen": "projects/4335612979121344590/screens/67726a26c649432ca35eb20193f528bc",
+      "title": "Prompt Detail: The Perfect Blog Post Brief",
+      "width": 3120,
+      "height": 2570
+    },
+    "tips-guide": {
+      "id": "58013ff87e964e75852f7fc9e5b17783",
+      "sourceScreen": "projects/4335612979121344590/screens/58013ff87e964e75852f7fc9e5b17783",
+      "title": "Prompt Engineering Guide",
+      "width": 2560,
+      "height": 5576
+    },
+    "create-prompt": {
+      "id": "cf313167835c4bdbab4a3c8a7d982276",
+      "sourceScreen": "projects/4335612979121344590/screens/cf313167835c4bdbab4a3c8a7d982276",
+      "title": "Create New Prompt",
+      "width": 2560,
+      "height": 2564
+    }
+  }
+}

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Instagram Carousel · Tips for Better Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="deck-stage.js"></script>
+<style>
+  :root {
+    --paper: #F2EDE3;
+    --paper-2: #EAE2D2;
+    --ink: #141210;
+    --ink-2: #2A2622;
+    --accent: oklch(0.58 0.18 32);
+    --accent-deep: oklch(0.46 0.17 30);
+    --rule: rgba(20, 18, 16, 0.18);
+    --rule-soft: rgba(242, 237, 227, 0.22);
+  }
+
+  html, body { margin: 0; padding: 0; background: #0b0a08; }
+  .slide h1, .slide h2, .slide h3, .slide p { margin: 0; }
+  body { font-family: "Space Grotesk", system-ui, sans-serif; color: var(--ink); }
+
+  deck-stage {
+    /* IG portrait 4:5 */
+    --slide-w: 1080px;
+    --slide-h: 1350px;
+  }
+
+  /* ───────── Slide base ───────── */
+  .slide {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    box-sizing: border-box;
+    padding: 56px 72px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .slide.dark { background: var(--ink); color: var(--paper); }
+  .slide.accent { background: var(--accent); color: var(--paper); }
+
+  /* Subtle paper grain */
+  .slide::before {
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+  }
+  .slide.dark::before {
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    mix-blend-mode: screen;
+  }
+  .slide.accent::before {
+    background-image: radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px);
+    mix-blend-mode: multiply;
+    opacity: 0.5;
+  }
+
+  /* ───────── Top rule ───────── */
+  .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 20px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 24px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .slide.dark .topbar { border-color: var(--rule-soft); color: rgba(242,237,227,0.7); }
+  .slide.accent .topbar { border-color: rgba(242,237,227,0.35); color: rgba(242,237,227,0.85); }
+
+  .topbar .pg { display: flex; align-items: center; gap: 14px; }
+  .topbar .pg b { font-weight: 500; color: var(--ink); }
+  .slide.dark .topbar .pg b { color: var(--paper); }
+  .slide.accent .topbar .pg b { color: var(--paper); }
+
+  .tag { display: inline-flex; align-items: center; gap: 10px; }
+  .tag .dot {
+    width: 10px; height: 10px; border-radius: 999px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .slide.accent .tag .dot { background: var(--paper); }
+
+  /* ───────── Bottom rule ───────── */
+  .footbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .slide.dark .footbar { border-color: var(--rule-soft); color: rgba(242,237,227,0.7); }
+  .slide.accent .footbar { border-color: rgba(242,237,227,0.35); color: rgba(242,237,227,0.85); }
+  .footbar .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 500;
+  }
+  .footbar .brand .mark {
+    width: 30px; height: 30px;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid; place-items: center;
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1;
+    padding-bottom: 3px;
+  }
+  .slide.dark .footbar .brand .mark { background: var(--paper); color: var(--ink); }
+  .slide.accent .footbar .brand .mark { background: var(--paper); color: var(--accent-deep); }
+  .footbar .swipe { display: inline-flex; align-items: center; gap: 10px; }
+  .footbar .swipe .arrow {
+    display: inline-block; width: 36px; height: 2px; background: currentColor; position: relative;
+  }
+  .footbar .swipe .arrow::after {
+    content: ""; position: absolute; right: -1px; top: -6px;
+    width: 13px; height: 13px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  /* ───────── Stage area ───────── */
+  .stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    align-content: end;
+    padding: 28px 0 16px;
+    min-height: 0;
+  }
+
+  /* ───────── Type ───────── */
+  .display {
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    color: inherit;
+    text-wrap: balance;
+  }
+  .display em { font-style: italic; color: var(--accent); }
+  .slide.dark .display em { color: var(--accent); }
+  .slide.accent .display em { color: var(--paper); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 10px; }
+
+  .kicker {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    max-width: 800px;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .slide.dark .kicker { color: rgba(242,237,227,0.78); }
+  .slide.accent .kicker { color: rgba(242,237,227,0.92); }
+
+  /* ───────── Slide 01 — Hook ───────── */
+  .s1 .stage { align-content: center; gap: 44px; padding: 20px 0; }
+  .s1 .pre {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .s1 .pre .bar { width: 44px; height: 2px; background: var(--accent); display: inline-block; }
+  .s1 .display {
+    font-size: 124px;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 2;
+  }
+  .s1 .numeral {
+    position: absolute;
+    bottom: -120px;
+    right: -60px;
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 880px;
+    line-height: 0.78;
+    color: var(--accent);
+    opacity: 0.11;
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+  .s1 .meta-row {
+    display: flex;
+    gap: 56px;
+    margin-top: 14px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 24px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    flex-wrap: wrap;
+  }
+  .s1 .meta-row span b { color: var(--ink); font-weight: 500; }
+
+  /* ───────── Tip slides 02–04 ───────── */
+  .tip .stage { gap: 26px; padding: 24px 0 12px; }
+  .tip .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 24px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .tip.dark .label { color: var(--accent); }
+  .tip .label .bar { width: 44px; height: 2px; background: currentColor; display: inline-block; }
+  .tip .display {
+    font-size: 132px;
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+  }
+  .tip.three-line .display { font-size: 112px; }
+  .tip .display .stop {
+    display: block;
+    font-style: italic;
+  }
+  .tip .display .what {
+    display: block;
+    font-style: normal;
+  }
+  .tip .kicker { margin-top: 8px; }
+
+  .tip .stat {
+    margin-top: 6px;
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .tip.dark .stat { border-color: var(--rule-soft); }
+  .tip .stat .num {
+    font-family: "Instrument Serif", serif;
+    font-size: 84px;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .tip .stat .num .unit {
+    font-size: 36px;
+    vertical-align: top;
+    margin-left: 4px;
+    letter-spacing: 0;
+    font-style: italic;
+  }
+  .tip .stat .lbl {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    line-height: 1.35;
+    max-width: 480px;
+    color: var(--ink-2);
+    padding-bottom: 10px;
+  }
+  .tip.dark .stat .lbl { color: rgba(242,237,227,0.75); }
+
+  /* ───────── Slide 05 — CTA ───────── */
+  .s5 .stage {
+    align-content: center;
+    justify-items: start;
+    gap: 40px;
+    padding: 20px 0;
+  }
+  .s5 .pre {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(242,237,227,0.92);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .s5 .pre .bar { width: 44px; height: 2px; background: currentColor; display: inline-block; }
+  .s5 .display {
+    font-size: 184px;
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+  }
+  .s5 .display em {
+    font-style: italic;
+    display: block;
+  }
+  .s5 .signoff {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.45;
+    max-width: 720px;
+    color: rgba(242,237,227,0.94);
+  }
+  .s5 .actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .s5 .chip {
+    border: 2px solid rgba(242,237,227,0.75);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 14px 26px;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.005em;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .s5 .chip svg { width: 22px; height: 22px; }
+
+  .s5 .biggest {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .s5 .biggest .x {
+    position: absolute;
+    right: -120px;
+    bottom: -200px;
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 1100px;
+    line-height: 0.8;
+    color: rgba(242,237,227,0.08);
+    user-select: none;
+  }
+
+  /* Vertical sidewriting (editorial flourish) */
+  .sidewrite {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 24px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(20,18,16,0.32);
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .slide.dark .sidewrite { color: rgba(242,237,227,0.4); }
+  .slide.accent .sidewrite { color: rgba(242,237,227,0.55); }
+</style>
+</head>
+<body>
+
+<deck-stage width="1080" height="1350">
+
+  <!-- ────────────────────────────────  01 · HOOK  ──────────────────────────────── -->
+  <section class="slide s1" data-screen-label="01 Hook">
+    <div class="numeral">3</div>
+    <div class="sidewrite">Issue No. 01 · Health Brief · 2026</div>
+
+    <div class="topbar">
+      <div class="pg"><b>01</b><span>/ 05</span></div>
+      <div class="tag"><span class="dot"></span>A Health Brief</div>
+    </div>
+
+    <div class="stage">
+      <div class="pre"><span class="bar"></span>Read in 60 seconds</div>
+      <h1 class="display">
+        3 habits<br />
+        that quietly<br />
+        <em>rewire</em> your<br />
+        body &amp; mind.
+      </h1>
+      <div class="meta-row">
+        <span>Time <b>·  60s</b></span>
+        <span>Cost <b>·  $0</b></span>
+        <span>Difficulty <b>·  Honest</b></span>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="brand"><span class="mark">y</span>You Live Once</div>
+      <div class="swipe">Swipe <span class="arrow"></span></div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────  02 · TIP 1 — PHYSICAL  ──────────────────────────────── -->
+  <section class="slide tip" data-screen-label="02 Stop sitting still">
+    <div class="sidewrite">Habit No. 01 · The Body</div>
+
+    <div class="topbar">
+      <div class="pg"><b>02</b><span>/ 05</span></div>
+      <div class="tag"><span class="dot"></span>Tip 01 · Physical</div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span class="bar"></span>The Body Keeps Score</div>
+      <h2 class="display">
+        <span class="stop"><em>Stop</em></span>
+        <span class="what">sitting still.</span>
+      </h2>
+      <p class="kicker">
+        Your chair is not the enemy — staying in it for nine hours is. Every 45 minutes, stand up, walk to a window, breathe. Movement is medicine in micro-doses.
+      </p>
+      <div class="stat">
+        <div class="num">5<span class="unit">min</span></div>
+        <div class="lbl">per hour of light movement is linked to measurable drops in fatigue, brain fog, and back pain.</div>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="brand"><span class="mark">y</span>You Live Once</div>
+      <div class="swipe">Next <span class="arrow"></span></div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────  03 · TIP 2 — MENTAL/SLEEP  ──────────────────────────────── -->
+  <section class="slide tip dark three-line" data-screen-label="03 Stop scrolling at midnight">
+    <div class="sidewrite">Habit No. 02 · The Mind</div>
+
+    <div class="topbar">
+      <div class="pg"><b>03</b><span>/ 05</span></div>
+      <div class="tag"><span class="dot"></span>Tip 02 · Mental</div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span class="bar"></span>The Midnight Tax</div>
+      <h2 class="display">
+        <span class="stop"><em>Stop</em></span>
+        <span class="what">scrolling<br />at midnight.</span>
+      </h2>
+      <p class="kicker">
+        The feed will be there tomorrow. Your nervous system won't recover from another night of strangers' opinions injected straight into your dopamine. Phone out of the bedroom. Yes, tonight.
+      </p>
+      <div class="stat">
+        <div class="num">23<span class="unit">%</span></div>
+        <div class="lbl">higher anxiety scores in adults who use their phones in bed vs those who don't. The data isn't subtle.</div>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="brand"><span class="mark">y</span>You Live Once</div>
+      <div class="swipe">Next <span class="arrow"></span></div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────  04 · TIP 3 — MENTAL  ──────────────────────────────── -->
+  <section class="slide tip three-line" data-screen-label="04 Stop pretending you're fine">
+    <div class="sidewrite">Habit No. 03 · The Truth</div>
+
+    <div class="topbar">
+      <div class="pg"><b>04</b><span>/ 05</span></div>
+      <div class="tag"><span class="dot"></span>Tip 03 · Mental</div>
+    </div>
+
+    <div class="stage">
+      <div class="label"><span class="bar"></span>The Hardest One</div>
+      <h2 class="display">
+        <span class="stop"><em>Stop</em></span>
+        <span class="what">pretending<br />you're fine.</span>
+      </h2>
+      <p class="kicker">
+        "I'm good" is the most expensive lie you tell. Name it — out loud, to one person, today. Tired. Anxious. Lonely. Stuck. Saying the word is half the work.
+      </p>
+      <div class="stat">
+        <div class="num">1</div>
+        <div class="lbl">honest conversation a week is the single strongest predictor of long-term mental health. Just one.</div>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="brand"><span class="mark">y</span>You Live Once</div>
+      <div class="swipe">Last slide <span class="arrow"></span></div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────  05 · CTA  ──────────────────────────────── -->
+  <section class="slide s5 accent" data-screen-label="05 You live once">
+    <div class="biggest"><span class="x">.</span></div>
+    <div class="sidewrite">End of brief · No. 05 / 05</div>
+
+    <div class="topbar">
+      <div class="pg"><b>05</b><span>/ 05</span></div>
+      <div class="tag"><span class="dot"></span>The Whole Point</div>
+    </div>
+
+    <div class="stage">
+      <div class="pre"><span class="bar"></span>So, with all of that said —</div>
+      <h2 class="display">
+        You live<br />
+        <em>once.</em>
+      </h2>
+      <p class="signoff">
+        Pick one habit. Start tonight. Not Monday, not "after this week," not when you feel ready. The version of you in five years is built from the choice you make in the next five minutes.
+      </p>
+      <div class="actions">
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Save this
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+          Send to a friend
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Follow for more
+        </span>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="brand"><span class="mark">y</span>You Live Once</div>
+      <div class="swipe">@youliveonce</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+</body>
+</html>

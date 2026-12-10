@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Instagram Carousel · Tips for Better Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="deck-stage.js"></script>
+<style>
+  :root {
+    --paper: #F4F1EA;
+    --paper-2: #ECE7DC;
+    --ink: #14110D;
+    --ink-2: #2C2823;
+    --muted: #6E665B;
+    --accent: oklch(0.58 0.18 32);
+    --rule: rgba(20, 17, 13, 0.14);
+    --rule-soft: rgba(244, 241, 234, 0.18);
+  }
+
+  html, body { margin: 0; padding: 0; background: #0b0a08; }
+  .slide h1, .slide h2, .slide h3, .slide p { margin: 0; }
+  .slide * { box-sizing: border-box; }
+  body {
+    font-family: "Geist", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  deck-stage:not(:defined) { visibility: hidden; }
+
+  /* ───────── Slide base ───────── */
+  .slide {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    box-sizing: border-box;
+    padding: 64px 72px;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .slide.dark { background: var(--ink); color: var(--paper); }
+
+  /* Subtle paper texture (very low contrast) */
+  .slide::before {
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+  }
+  .slide.dark::before {
+    background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    mix-blend-mode: screen;
+    opacity: 1;
+  }
+
+  /* ───────── Top rail ───────── */
+  .top {
+    position: absolute;
+    top: 64px;
+    left: 72px;
+    right: 72px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Geist Mono", "Geist", monospace;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .slide.dark .top { color: rgba(244, 241, 234, 0.55); }
+  .top .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .top .brand .glyph {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: inline-block;
+    position: relative;
+  }
+  .top .brand .glyph::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .slide.dark .top .brand .glyph { background: var(--paper); }
+  .top .counter { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .top .counter b { color: var(--ink); font-weight: 500; }
+  .slide.dark .top .counter b { color: var(--paper); }
+
+  /* ───────── Bottom rail ───────── */
+  .bottom {
+    position: absolute;
+    bottom: 64px;
+    left: 72px;
+    right: 72px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    font-family: "Geist Mono", monospace;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .slide.dark .bottom { border-color: var(--rule-soft); color: rgba(244,241,234,0.55); }
+  .bottom .dots {
+    display: flex; gap: 10px; align-items: center;
+  }
+  .bottom > div:last-child { white-space: nowrap; }
+  .bottom .dots i {
+    width: 8px; height: 8px; border-radius: 999px;
+    background: var(--rule);
+    display: inline-block;
+  }
+  .slide.dark .bottom .dots i { background: rgba(244,241,234,0.2); }
+  .bottom .dots i.on { background: var(--accent); }
+
+  /* ─────────  Stage  ───────── */
+  .stage {
+    position: absolute;
+    top: 140px;
+    bottom: 156px;
+    left: 72px;
+    right: 72px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 32px;
+  }
+
+  /* ───────── Type system ───────── */
+  .eyebrow {
+    font-family: "Geist Mono", monospace;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .eyebrow .bar { width: 36px; height: 2px; background: currentColor; display: inline-block; }
+
+  .display {
+    font-family: "Geist", sans-serif;
+    font-weight: 700;
+    font-size: 124px;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  .support {
+    font-family: "Geist", sans-serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    max-width: 720px;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .slide.dark .support { color: rgba(244,241,234,0.78); }
+
+  /* ───────── Slide 01 — Hook ───────── */
+  .s1 .stage {
+    gap: 36px;
+    justify-content: flex-end;
+  }
+  .s1 .display { font-size: 112px; max-width: 920px; }
+  .s1 .display em { font-style: normal; color: var(--accent); }
+  .s1 .preface {
+    font-family: "Geist Mono", monospace;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .s1 .preface .bar { width: 36px; height: 2px; background: currentColor; }
+
+  .s1 .marker {
+    position: absolute;
+    top: 200px;
+    right: 96px;
+    width: 220px;
+    height: 220px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .s1 .marker svg { width: 100%; height: 100%; }
+
+  /* ───────── Tip slides 02–04 ───────── */
+  .tip .stage {
+    gap: 28px;
+    justify-content: flex-end;
+  }
+  .tip .numeral {
+    font-family: "Geist", sans-serif;
+    font-weight: 800;
+    font-size: 220px;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .tip .numeral .slash {
+    color: var(--ink);
+    opacity: 0.18;
+    margin: 0 6px;
+    font-weight: 500;
+  }
+  .slide.dark .tip .numeral .slash { color: var(--paper); }
+  .tip .display { font-size: 132px; }
+
+  /* ───────── Slide 05 — CTA ───────── */
+  .s5 .stage {
+    justify-content: center;
+    gap: 36px;
+    padding-bottom: 0;
+    align-items: flex-start;
+  }
+  .s5 .preface {
+    font-family: "Geist Mono", monospace;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244,241,234,0.7);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .s5 .preface .bar { width: 36px; height: 2px; background: currentColor; }
+  .s5 .display {
+    font-family: "Geist", sans-serif;
+    font-weight: 800;
+    font-size: 196px;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--paper);
+  }
+  .s5 .display .dot {
+    color: var(--accent);
+  }
+  .s5 .support {
+    font-size: 28px;
+    color: rgba(244,241,234,0.86);
+    max-width: 700px;
+  }
+  .s5 .actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 8px;
+    font-family: "Geist Mono", monospace;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(244,241,234,0.85);
+  }
+  .s5 .actions span { display: inline-flex; align-items: center; gap: 10px; }
+  .s5 .actions .sep { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+  .s5 .actions .ic {
+    width: 22px; height: 22px;
+    display: inline-block;
+  }
+  .s5 .actions .ic svg { width: 100%; height: 100%; }
+
+  .s5 .corner {
+    position: absolute;
+    right: -120px;
+    bottom: -160px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .s5 .corner .ring {
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(244,241,234,0.16);
+  }
+  .s5 .corner .ring + .ring {
+    position: absolute;
+    inset: 80px;
+    width: auto; height: auto;
+  }
+  .s5 .corner .ring + .ring + .ring {
+    inset: 160px;
+  }
+
+</style>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+    <rect width="80" height="80" fill="#14110D"/>
+    <rect x="12" y="12" width="34" height="56" rx="3" fill="#F4F1EA"/>
+    <rect x="50" y="18" width="20" height="44" rx="3" fill="#F4F1EA" opacity="0.5"/>
+    <rect x="16" y="22" width="20" height="3" rx="1" fill="#D97757"/>
+    <rect x="16" y="30" width="26" height="5" rx="1" fill="#14110D"/>
+    <rect x="16" y="38" width="22" height="5" rx="1" fill="#14110D"/>
+    <circle cx="20" cy="55" r="2" fill="#D97757"/>
+    <circle cx="26" cy="55" r="2" fill="#14110D" opacity="0.3"/>
+    <circle cx="32" cy="55" r="2" fill="#14110D" opacity="0.3"/>
+  </svg>
+</template>
+</head>
+<body>
+
+<deck-stage width="1080" height="1350">
+
+  <!-- ────────────────────────────────  01 · HOOK  ──────────────────────────────── -->
+  <section class="slide s1" data-screen-label="01 Hook">
+    <div class="marker" aria-hidden="true">
+      <svg viewBox="0 0 240 240" fill="none">
+        <circle cx="120" cy="120" r="119" stroke="rgba(20,17,13,0.16)" stroke-width="1"/>
+        <circle cx="120" cy="120" r="86" stroke="rgba(20,17,13,0.16)" stroke-width="1"/>
+        <circle cx="120" cy="120" r="14" fill="oklch(0.58 0.18 32)"/>
+      </svg>
+    </div>
+
+    <div class="top">
+      <div class="brand"><span class="glyph"></span>You Live Once</div>
+      <div class="counter"><b>01</b> / 05</div>
+    </div>
+
+    <div class="stage">
+      <div class="preface"><span class="bar"></span>A 60-second brief</div>
+      <h1 class="display">3 habits that quietly <em>rewire</em> your body &amp; mind.</h1>
+      <p class="support">Short to read. Harder to do. Pick one before you swipe away.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="dots">
+        <i class="on"></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div>Swipe →</div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────  02 · TIP 1 — PHYSICAL  ──────────────────────────────── -->
+  <section class="slide tip" data-screen-label="02 Stop sitting still">
+    <div class="top">
+      <div class="brand"><span class="glyph"></span>You Live Once</div>
+      <div class="counter"><b>02</b> / 05</div>
+    </div>
+
+    <div class="stage">
+      <div class="eyebrow"><span class="bar"></span>Habit 01 · Physical</div>
+      <div class="numeral">01<span class="slash">/</span><span style="color:var(--ink); opacity:0.18; font-weight:500;">03</span></div>
+      <h2 class="display">Stop sitting still.</h2>
+      <p class="support">Every 45 minutes: stand up, walk to a window, breathe deep. Movement is medicine in micro-doses — and your body is keeping score.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="dots">
+        <i></i><i class="on"></i><i></i><i></i><i></i>
+      </div>
+      <div>Next →</div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────  03 · TIP 2 — MENTAL/SLEEP  ──────────────────────────────── -->
+  <section class="slide tip" data-screen-label="03 Stop scrolling at midnight">
+    <div class="top">
+      <div class="brand"><span class="glyph"></span>You Live Once</div>
+      <div class="counter"><b>03</b> / 05</div>
+    </div>
+
+    <div class="stage">
+      <div class="eyebrow"><span class="bar"></span>Habit 02 · Mental</div>
+      <div class="numeral">02<span class="slash">/</span><span style="color:var(--ink); opacity:0.18; font-weight:500;">03</span></div>
+      <h2 class="display">Stop scrolling at midnight.</h2>
+      <p class="support">The feed will be there tomorrow. Your nervous system won't recover from another night of strangers' opinions injected straight into your dopamine.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="dots">
+        <i></i><i></i><i class="on"></i><i></i><i></i>
+      </div>
+      <div>Next →</div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────  04 · TIP 3 — MENTAL  ──────────────────────────────── -->
+  <section class="slide tip" data-screen-label="04 Stop pretending you're fine">
+    <div class="top">
+      <div class="brand"><span class="glyph"></span>You Live Once</div>
+      <div class="counter"><b>04</b> / 05</div>
+    </div>
+
+    <div class="stage">
+      <div class="eyebrow"><span class="bar"></span>Habit 03 · Mental</div>
+      <div class="numeral">03<span class="slash">/</span><span style="color:var(--ink); opacity:0.18; font-weight:500;">03</span></div>
+      <h2 class="display">Stop pretending you're fine.</h2>
+      <p class="support">"I'm good" is the most expensive lie you tell. Name it — out loud, to one person, today. Saying the word is half the work.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="dots">
+        <i></i><i></i><i></i><i class="on"></i><i></i>
+      </div>
+      <div>Last slide →</div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────  05 · CTA  ──────────────────────────────── -->
+  <section class="slide s5 dark" data-screen-label="05 You live once">
+    <div class="corner" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+    </div>
+
+    <div class="top">
+      <div class="brand"><span class="glyph"></span>You Live Once</div>
+      <div class="counter"><b>05</b> / 05</div>
+    </div>
+
+    <div class="stage">
+      <div class="preface"><span class="bar"></span>The whole point</div>
+      <h2 class="display">You live<br />once<span class="dot">.</span></h2>
+      <p class="support">Pick one habit. Start tonight — not Monday, not when you feel ready.</p>
+      <div class="actions">
+        <span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>Save</span>
+        <span class="sep"></span>
+        <span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></span>Share</span>
+        <span class="sep"></span>
+        <span>@youliveonce</span>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="dots">
+        <i></i><i></i><i></i><i></i><i class="on"></i>
+      </div>
+      <div>End of brief</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+</body>
+</html>

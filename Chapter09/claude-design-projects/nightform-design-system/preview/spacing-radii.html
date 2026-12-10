@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    padding: 24px 28px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 160px;
+    flex-wrap: wrap;
+  }
+  .radius-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .box {
+    width: 56px;
+    height: 56px;
+    background: #1E2438;
+    border: 0.5px solid rgba(228,224,216,0.12);
+  }
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(228,224,216,0.30);
+    text-align: center;
+  }
+  .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(228,224,216,0.20);
+    text-align: center;
+  }
+  .note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(228,224,216,0.18);
+    text-align: center;
+    max-width: 56px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+  <div class="radius-card">
+    <div class="box" style="border-radius: 0px;"></div>
+    <div class="label">None</div>
+    <div class="val">0px</div>
+    <div class="note">Tap targets</div>
+  </div>
+  <div class="radius-card">
+    <div class="box" style="border-radius: 2px;"></div>
+    <div class="label">SM</div>
+    <div class="val">2px</div>
+    <div class="note">Labels, tags</div>
+  </div>
+  <div class="radius-card">
+    <div class="box" style="border-radius: 4px;"></div>
+    <div class="label">MD</div>
+    <div class="val">4px</div>
+    <div class="note">Cards, inputs</div>
+  </div>
+  <div class="radius-card">
+    <div class="box" style="border-radius: 6px;"></div>
+    <div class="label">LG</div>
+    <div class="val">6px</div>
+    <div class="note">Drawers, sheets</div>
+  </div>
+  <div class="radius-card" style="opacity:0.4;">
+    <div class="box" style="border-radius: 999px; width:56px; height:56px;"></div>
+    <div class="label">Pill</div>
+    <div class="val">∅</div>
+    <div class="note">Never used</div>
+  </div>
+</body>
+</html>

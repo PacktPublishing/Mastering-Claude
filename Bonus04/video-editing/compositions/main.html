@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AI Community — Social Video</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #000;
+  font-family: -apple-system, 'Inter', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+}
+
+/* ── Base video ─────────────────────────────────────────────────────────── */
+#base-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* ── Vignette ───────────────────────────────────────────────────────────── */
+#vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse at 50% 40%, transparent 25%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* ── Caption bar ────────────────────────────────────────────────────────── */
+#caption-bar {
+  position: absolute;
+  bottom: 80px;
+  left: 56px;
+  right: 56px;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0 10px;
+  min-height: 88px;
+}
+
+.cw {
+  font-size: 64px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.6) translateY(24px);
+  text-shadow:
+    0 3px 16px rgba(0,0,0,0.9),
+    0 0 48px rgba(0,0,0,0.7);
+  will-change: transform, opacity, color;
+}
+
+.cw.kw {
+  /* keyword — gets marker sweep bg applied in JS */
+  padding: 0 6px;
+  border-radius: 6px;
+}
+
+/* ── Shared overlay-card style ──────────────────────────────────────────── */
+.card {
+  background: rgba(8, 15, 30, 0.90);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(59, 130, 246, 0.38);
+  border-radius: 32px;
+}
+
+/* ── Shimmer helper (reused on each card) ───────────────────────────────── */
+.shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.10) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCENE 1 — Stat card
+══════════════════════════════════════════════════════ */
+#s-stat {
+  position: absolute;
+  top: 192px;
+  right: 64px;
+  width: 500px;
+  padding: 52px 60px;
+  z-index: 20;
+  opacity: 0;
+  overflow: hidden;
+}
+#stat-num {
+  font-size: 96px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#stat-lbl {
+  font-size: 28px;
+  color: rgba(255,255,255,0.50);
+  font-weight: 500;
+  margin-top: 10px;
+  letter-spacing: 0.01em;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCENE 2 — Tool chaos
+══════════════════════════════════════════════════════ */
+#s-tools {
+  position: absolute;
+  top: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+.t-icon {
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  opacity: 0;
+  transform: translateY(-90px);
+}
+#tool-x {
+  position: absolute;
+  top: 240px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  font-size: 240px;
+  color: #ef4444;
+  font-weight: 900;
+  line-height: 0.85;
+  z-index: 22;
+  transform-origin: left center;
+  opacity: 0;
+}
+#single-tool {
+  position: absolute;
+  top: 220px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 168px;
+  height: 168px;
+  border-radius: 44px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 84px;
+  opacity: 0;
+  z-index: 23;
+  box-shadow:
+    0 0 72px rgba(59,130,246,0.65),
+    0 0 144px rgba(59,130,246,0.30);
+}
+
+/* ══════════════════════════════════════════════════════
+   SCENE 3 — Feature tiles
+══════════════════════════════════════════════════════ */
+#s-features {
+  position: absolute;
+  top: 148px;
+  left: 60px;
+  right: 60px;
+  z-index: 20;
+}
+.f-tile {
+  padding: 36px 44px 36px 44px;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateX(130px);
+  overflow: hidden;
+  position: relative;
+}
+.f-icon   { font-size: 48px; display: block; margin-bottom: 8px; }
+.f-title  { font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.15; }
+.f-demo   { margin-top: 12px; font-size: 26px; color: rgba(255,255,255,0.50); font-weight: 500; }
+
+/* url bar */
+.url-bar {
+  display: inline-block;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-family: monospace;
+  font-size: 28px;
+  color: #60a5fa;
+  margin-top: 10px;
+  min-width: 200px;
+  min-height: 54px;
+}
+
+/* typewriter */
+.tw-text {
+  font-size: 26px;
+  color: rgba(255,255,255,0.65);
+  font-style: italic;
+  margin-top: 10px;
+  font-family: monospace;
+  min-height: 40px;
+}
+
+/* bar chart */
+.mini-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 72px;
+  margin-top: 12px;
+}
+.bar {
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(to top, #1d4ed8, #60a5fa);
+  transform-origin: bottom;
+  transform: scaleY(0);
+  flex-shrink: 0;
+}
+
+/* caption preview cycling */
+.cap-prev {
+  display: inline-block;
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0,0,0,0.65);
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCENE 4 — Community card
+══════════════════════════════════════════════════════ */
+#s-community {
+  position: absolute;
+  bottom: 240px;
+  left: 60px;
+  right: 60px;
+  padding: 52px 60px;
+  z-index: 20;
+  opacity: 0;
+  overflow: hidden;
+}
+#comm-header {
+  font-size: 50px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+#comm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(59,130,246,0.18);
+  border: 1px solid rgba(59,130,246,0.45);
+  border-radius: 50px;
+  padding: 10px 26px;
+  margin-top: 22px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #93c5fd;
+  opacity: 0;
+}
+#member-num {
+  display: block;
+  font-size: 104px;
+  font-weight: 900;
+  color: #3b82f6;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-top: 28px;
+}
+#member-lbl {
+  font-size: 26px;
+  color: rgba(255,255,255,0.48);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCENE 5 — Content cards
+══════════════════════════════════════════════════════ */
+#s-content {
+  position: absolute;
+  top: 380px;
+  left: 60px;
+  right: 60px;
+  z-index: 21;
+}
+.c-card {
+  padding: 36px 44px;
+  margin-bottom: 20px;
+  font-size: 34px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateX(110px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCENE 6 — CTA
+══════════════════════════════════════════════════════ */
+#s-cta {
+  position: absolute;
+  top: 50%;
+  left: 60px;
+  right: 60px;
+  transform: translateY(-50%);
+  z-index: 30;
+  text-align: center;
+  opacity: 0;
+}
+#cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  font-size: 44px;
+  font-weight: 900;
+  padding: 48px 72px;
+  border-radius: 32px;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 0 64px rgba(59,130,246,0.55),
+    0 20px 64px rgba(0,0,0,0.55);
+  line-height: 1.2;
+}
+
+/* ── Particle layers ────────────────────────────────────────────────────── */
+#particles {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  pointer-events: none;
+}
+.p-dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LAYER 0: Footage ══════════════════════════════════════════════════ -->
+<video id="base-video"
+  class="clip" data-start="0" data-duration="29.2" data-track-index="0"
+  src="../media/raw/your-video.mp4"
+  muted playsinline preload="auto">
+</video>
+
+<div id="vignette"></div>
+
+<!-- ═══ LAYER 1: Stat card ═══════════════════════════════════════════════ -->
+<div id="s-stat" class="card">
+  <div id="stat-num">0</div>
+  <div id="stat-lbl">Students Taught</div>
+  <div class="shimmer" id="stat-shimmer"></div>
+</div>
+
+<!-- ═══ LAYER 2: Tool chaos ══════════════════════════════════════════════ -->
+<div id="s-tools">
+  <div class="t-icon" id="ti-1">📧</div>
+  <div class="t-icon" id="ti-2">📊</div>
+  <div class="t-icon" id="ti-3">🎬</div>
+  <div class="t-icon" id="ti-4">📝</div>
+</div>
+<div id="tool-x">✕</div>
+<div id="single-tool">🤖</div>
+
+<!-- ═══ LAYER 3: Feature tiles ═══════════════════════════════════════════ -->
+<div id="s-features">
+  <div class="f-tile card" id="f1">
+    <span class="f-icon">🌐</span>
+    <div class="f-title">Website → Video</div>
+    <div class="url-bar" id="url-bar"></div>
+    <div class="shimmer"></div>
+  </div>
+  <div class="f-tile card" id="f2">
+    <span class="f-icon">✍️</span>
+    <div class="f-title">Describe → Animation</div>
+    <div class="tw-text" id="tw-el"></div>
+    <div class="shimmer"></div>
+  </div>
+  <div class="f-tile card" id="f3">
+    <span class="f-icon">📊</span>
+    <div class="f-title">Charts &amp; Visual Assets</div>
+    <div class="mini-bars">
+      <div class="bar" id="b1" style="width:32px;height:52px"></div>
+      <div class="bar" id="b2" style="width:32px;height:72px"></div>
+      <div class="bar" id="b3" style="width:32px;height:40px"></div>
+      <div class="bar" id="b4" style="width:32px;height:64px"></div>
+      <div class="bar" id="b5" style="width:32px;height:56px"></div>
+    </div>
+    <div class="shimmer"></div>
+  </div>
+  <div class="f-tile card" id="f4">
+    <span class="f-icon">🔤</span>
+    <div class="f-title">Customizable Captions</div>
+    <div class="cap-prev" id="cap-prev">Bold. Colorful. Yours.</div>
+    <div class="shimmer"></div>
+  </div>
+  <div class="f-tile card" id="f5">
+    <span class="f-icon">🎬</span>
+    <div class="f-title">Full Video Editing</div>
+    <div class="f-demo">Timeline · Color Grade · Export</div>
+    <div class="shimmer"></div>
+  </div>
+</div>
+
+<!-- ═══ LAYER 4: Community card ══════════════════════════════════════════ -->
+<div id="s-community" class="card">
+  <div id="comm-header">AI Enthusiasts<br/>Community</div>
+  <div id="comm-badge">🔥 Active · Growing</div>
+  <div id="member-num">0</div>
+  <div id="member-lbl">Members &amp; Growing</div>
+  <div class="shimmer" id="comm-shimmer"></div>
+</div>
+
+<!-- ═══ LAYER 5: Content cards ═══════════════════════════════════════════ -->
+<div id="s-content">
+  <div class="c-card card" id="cc1">🎬&nbsp; AI Video Tutorials<div class="shimmer"></div></div>
+  <div class="c-card card" id="cc2">📊&nbsp; Charts &amp; Visual Assets<div class="shimmer"></div></div>
+  <div class="c-card card" id="cc3">✍️&nbsp; Prompt Engineering<div class="shimmer"></div></div>
+</div>
+
+<!-- ═══ LAYER 6: CTA ══════════════════════════════════════════════════════ -->
+<div id="s-cta">
+  <div id="cta-btn">👉&nbsp; Join Free<br/>Link in Description</div>
+</div>
+
+<!-- ═══ LAYER 7: Caption bar ══════════════════════════════════════════════ -->
+<div id="caption-bar"></div>
+
+<!-- ═══ Particle layer ════════════════════════════════════════════════════ -->
+<div id="particles"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     GSAP + Composition Logic
+════════════════════════════════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+"use strict";
+
+// ── Seeded PRNG — no Math.random() allowed in HyperFrames ────────────────────
+function mulberry32(seed) {
+  return function () {
+    seed |= 0;
+    seed = (seed + 0x6D2B79F5) | 0;
+    var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(42);
+
+// ── VTT word list with per-word timing ───────────────────────────────────────
+// Each segment distributes its words evenly across the segment duration.
+const SEGMENTS = [
+  { s: 0.699,  e: 4.579,  t: "I've taught over 100,000 people how to use AI, and let me tell" },
+  { s: 4.619,  e: 8.439,  t: "you, it's not about building sophisticated systems or using many" },
+  { s: 8.539,  e: 12.380, t: "tools. It's about picking a few tools to work and creating" },
+  { s: 12.559, e: 15.019, t: "simple workflows, simple solutions." },
+  { s: 15.559, e: 19.520, t: "So if you want to learn how to use AI, join our AI enthusiasts" },
+  { s: 19.579, e: 22.100, t: "community. We've got 13,000 people." },
+  { s: 22.139, e: 25.659, t: "Inside, you can find a lot of tutorials, a lot of value, and right now," },
+  { s: 25.879, e: 29.219, t: "click on the link in the description and let's get started." },
+];
+
+// Keywords that receive marker-sweep highlight
+const KW = new Set(["100,000", "AI,", "AI", "simple", "simple.", "simple", "13,000", "tutorials,"]);
+
+// Build word elements
+const capBar   = document.getElementById("caption-bar");
+const wordData = []; // { el, start, end }
+
+SEGMENTS.forEach(seg => {
+  const words   = seg.t.split(" ").filter(w => w);
+  const wDur    = (seg.e - seg.s) / words.length;
+  words.forEach((word, i) => {
+    const wStart = seg.s + i * wDur;
+    const wEnd   = wStart + wDur;
+    const span   = document.createElement("span");
+    span.className = KW.has(word) ? "cw kw" : "cw";
+    span.textContent = word;
+    capBar.appendChild(span);
+    wordData.push({ el: span, start: wStart, end: wEnd, isKw: KW.has(word) });
+  });
+});
+
+// ── Typewriter helper (synchronous, driven by main timeline) ─────────────────
+// Returns an array of [time_offset, char] pairs for use with tl.add()
+function scheduleTypewrite(el, text, startTime, cps) {
+  const chars   = text.split("");
+  const interval = 1 / cps;
+  el.textContent = "";
+  return chars.map((ch, i) => ({ t: startTime + i * interval, ch }));
+}
+
+// ── Particle burst (confetti / sparkle) ──────────────────────────────────────
+function burst(tl, atTime, cx, cy, count, colors, spread) {
+  const layer = document.getElementById("particles");
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement("div");
+    dot.className = "p-dot";
+    const size = 10 + rng() * 8;
+    dot.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${cx}px; top:${cy}px;
+      background:${colors[Math.floor(rng() * colors.length)]};
+    `;
+    layer.appendChild(dot);
+    const angle = (i / count) * Math.PI * 2 + rng() * 0.3;
+    const dist  = spread * (0.6 + rng() * 0.8);
+    tl.set(dot, { opacity: 1 }, atTime);
+    tl.to(dot, {
+      x: Math.cos(angle) * dist,
+      y: Math.sin(angle) * dist,
+      opacity: 0,
+      duration: 0.65 + rng() * 0.25,
+      ease: "power2.out",
+      onComplete: () => dot.remove(),
+    }, atTime + 0.02);
+  }
+}
+
+// ── Main timeline ─────────────────────────────────────────────────────────────
+const tl = gsap.timeline({ paused: true });
+window.__timelines = [tl];
+
+// ────────────────────────────────────────────────────────────────────────────
+// CAPTIONS — word-by-word bounce-in, karaoke blue on active
+// ────────────────────────────────────────────────────────────────────────────
+wordData.forEach(({ el, start, end, isKw }) => {
+  // Entrance
+  tl.to(el, { opacity: 1, scale: 1, y: 0, duration: 0.20, ease: "back.out(1.7)" }, start);
+  // Activate (blue)
+  tl.to(el, { color: "#3b82f6", scale: 1.12, duration: 0.08, ease: "power2.out" }, start);
+  // Deactivate
+  tl.to(el, { color: "#ffffff", scale: 1.0, duration: 0.10, ease: "power2.in" }, end - 0.08);
+  // Dim when past
+  tl.to(el, { opacity: 0.30, duration: 0.12 }, end);
+  // Keyword: marker sweep background
+  if (isKw) {
+    tl.to(el, {
+      background: "linear-gradient(transparent 55%, rgba(59,130,246,0.65) 55%)",
+      duration: 0.18,
+      ease: "power2.out",
+    }, start + 0.05);
+  }
+});
+
+// ────────────────────────────────────────────────────────────────────────────
+// SCENE 1 — Stat card  [0.70s → 4.44s]
+// ────────────────────────────────────────────────────────────────────────────
+const sstat = document.getElementById("s-stat");
+const snum  = document.getElementById("stat-num");
+
+tl.set(sstat, { x: 580, opacity: 0 }, 0);
+// Slide in from right
+tl.to(sstat, { x: 0, opacity: 1, duration: 0.40, ease: "power3.out" }, 0.70);
+// Shimmer
+tl.fromTo("#stat-shimmer", { x: "-100%" }, { x: "200%", duration: 0.55, ease: "sine.inOut" }, 1.10);
+// Counter 0 → 100,000
+const ctr1 = { v: 0 };
+tl.to(ctr1, {
+  v: 100000, duration: 1.40, ease: "expo.out",
+  onUpdate() { snum.textContent = Math.round(ctr1.v).toLocaleString(); },
+}, 0.90);
+// Sparkle burst at 100 K
+burst(tl, 2.10, 310, 240, 10, ["#3b82f6","#60a5fa","#93c5fd","#fff"], 70);
+// Exit
+tl.to(sstat, { x: 580, opacity: 0, duration: 0.22, ease: "power2.in" }, 4.20);
+
+// ────────────────────────────────────────────────────────────────────────────
+// SCENE 2 — Tool chaos  [4.60s → 8.38s]
+// ────────────────────────────────────────────────────────────────────────────
+const toolIds = ["ti-1","ti-2","ti-3","ti-4"];
+
+// Drop icons from top
+toolIds.forEach((id, i) => {
+  tl.to(document.getElementById(id), {
+    opacity: 1, y: 0, duration: 0.20, ease: "power4.out",
+  }, 4.60 + i * 0.12);
+});
+
+// X sweep
+tl.set("#tool-x", { opacity: 1, scaleX: 0, transformOrigin: "left center" }, 5.72);
+tl.to("#tool-x", { scaleX: 1, duration: 0.38, ease: "power4.out" }, 5.72);
+
+// Fade out icons + X
+tl.to(["#s-tools","#tool-x"], { opacity: 0, duration: 0.28, ease: "power2.in" }, 6.35);
+
+// Single glowing AI tool
+tl.set("#single-tool", { opacity: 0, scale: 0 }, 6.60);
+tl.to("#single-tool", { opacity: 1, scale: 1, duration: 0.42, ease: "expo.out" }, 6.65);
+tl.to("#single-tool", { opacity: 0, scale: 0.85, duration: 0.28, ease: "power2.in" }, 8.10);
+
+// ────────────────────────────────────────────────────────────────────────────
+// SCENE 3 — Feature tiles  [8.50s → 15.0s]
+// ────────────────────────────────────────────────────────────────────────────
+const tileIds    = ["f1","f2","f3","f4","f5"];
+const TILE_GAP   = 1.10; // seconds each tile stays before next
+
+tileIds.forEach((id, i) => {
+  const enter = 8.50 + i * TILE_GAP;
+  const tile  = document.getElementById(id);
+  const shimmer = tile.querySelector(".shimmer");
+
+  // Slide in
+  tl.to(tile, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, enter);
+  // Shimmer sweep
+  if (shimmer) {
+    tl.fromTo(shimmer,
+      { x: "-100%" },
+      { x: "220%", duration: 0.52, ease: "sine.inOut" },
+      enter + 0.36
+    );
+  }
+
+  // Tile-specific demo animations
+  if (id === "f1") {
+    // Typewrite URL
+    const urlEl  = document.getElementById("url-bar");
+    const chars  = "yourwebsite.com".split("");
+    const cStart = enter + 0.32;
+    chars.forEach((ch, ci) => {
+      tl.add(() => { urlEl.textContent += ch; }, cStart + ci * 0.055);
+    });
+  }
+
+  if (id === "f2") {
+    // Typewrite prompt text
+    const twEl  = document.getElementById("tw-el");
+    const str   = '"a rocket launching into space"';
+    const chars = str.split("");
+    const cStart = enter + 0.32;
+    chars.forEach((ch, ci) => {
+      tl.add(() => { twEl.textContent += ch; }, cStart + ci * 0.038);
+    });
+  }
+
+  if (id === "f3") {
+    // Bars animate up
+    ["b1","b2","b3","b4","b5"].forEach((bid, bi) => {
+      tl.to(document.getElementById(bid), {
+        scaleY: 1, duration: 0.38, ease: "power3.out",
+      }, enter + 0.32 + bi * 0.10);
+    });
+  }
+
+  if (id === "f4") {
+    // Cycle caption preview styles
+    const prev = document.getElementById("cap-prev");
+    tl.to(prev, { fontWeight: "900", fontSize: "34px", background: "rgba(0,0,0,0.75)", color: "#fff", duration: 0.20 }, enter + 0.32);
+    tl.to(prev, { fontWeight: "400", fontSize: "26px", background: "rgba(30,30,50,0.75)", color: "rgba(255,255,255,0.70)", duration: 0.20 }, enter + 0.72);
+    tl.to(prev, { fontWeight: "800", fontSize: "30px", background: "rgba(59,130,246,0.40)", color: "#fff", duration: 0.20 }, enter + 1.00);
+  }
+});
+
+// Exit all feature tiles
+tl.to("#s-features", {
+  opacity: 0, filter: "blur(10px)", duration: 0.40, ease: "power2.in",
+}, 14.60);
+
+// ────────────────────────────────────────────────────────────────────────────
+// SCENE 4 — Community card  [15.60s → 22.1s]
+// ────────────────────────────────────────────────────────────────────────────
+const scomm = document.getElementById("s-community");
+const mnum  = document.getElementById("member-num");
+const badge = document.getElementById("comm-badge");
+
+tl.set(scomm, { y: 640, opacity: 0 }, 15.60);
+tl.to(scomm, { y: 0, opacity: 1, duration: 0.46, ease: "power3.out" }, 15.60);
+
+// Shimmer on card
+tl.fromTo("#comm-shimmer", { x: "-100%" }, { x: "220%", duration: 0.55, ease: "sine.inOut" }, 16.10);
+
+// Badge fade-in
+tl.to(badge, { opacity: 1, duration: 0.30, ease: "power2.out" }, 16.20);
+
+// Counter 0 → 13,000  [19.60s → 20.80s]
+const ctr2 = { v: 0 };
+tl.to(ctr2, {
+  v: 13000, duration: 1.20, ease: "expo.out",
+  onUpdate() { mnum.textContent = Math.round(ctr2.v).toLocaleString(); },
+}, 19.60);
+
+// Confetti at 13 K
+burst(tl, 20.72, 540, 1320, 14, ["#3b82f6","#60a5fa","#93c5fd","#fff","#bfdbfe"], 110);
+
+// ────────────────────────────────────────────────────────────────────────────
+// SCENE 5 — Content cards  [22.14s → 25.62s]
+// ────────────────────────────────────────────────────────────────────────────
+tl.set("#s-content", { opacity: 1 }, 22.14);
+
+["cc1","cc2","cc3"].forEach((id, i) => {
+  const card    = document.getElementById(id);
+  const shimmer = card.querySelector(".shimmer");
+  const enter   = 22.14 + i * 0.15;
+
+  tl.to(card, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, enter);
+  if (shimmer) {
+    tl.fromTo(shimmer,
+      { x: "-100%" },
+      { x: "220%", duration: 0.52, ease: "sine.inOut" },
+      enter + 0.36
+    );
+  }
+});
+
+// Exit content + community card
+tl.to(["#s-content","#s-community"], {
+  opacity: 0, filter: "blur(6px)", duration: 0.30, ease: "power2.in",
+}, 25.58);
+
+// ────────────────────────────────────────────────────────────────────────────
+// SCENE 6 — CTA  [25.88s → 29.2s]
+// ────────────────────────────────────────────────────────────────────────────
+const scta = document.getElementById("s-cta");
+const cbtn = document.getElementById("cta-btn");
+
+// Black flash
+tl.to("body", { backgroundColor: "#000", duration: 0.075 }, 25.75);
+tl.to("body", { backgroundColor: "transparent", duration: 0.075 }, 25.825);
+
+// Bounce in
+tl.set(scta, { opacity: 0, y: 80 }, 25.88);
+tl.to(scta, { opacity: 1, y: 0, duration: 0.50, ease: "back.out(1.7)" }, 25.90);
+
+// Pulse
+tl.to(cbtn, { scale: 1.07, duration: 0.42, ease: "sine.inOut", yoyo: true, repeat: 1 }, 26.60);
+
+// Glow pulse
+tl.to(cbtn, {
+  boxShadow: "0 0 130px rgba(59,130,246,0.85), 0 0 220px rgba(59,130,246,0.40), 0 20px 64px rgba(0,0,0,0.55)",
+  duration: 0.38, ease: "power2.out",
+}, 26.60);
+tl.to(cbtn, {
+  boxShadow: "0 0 64px rgba(59,130,246,0.55), 0 20px 64px rgba(0,0,0,0.55)",
+  duration: 0.38, ease: "power2.in",
+}, 26.98);
+
+// ── Base video sync ─────────────────────────────────────────────────────────
+const vid = document.getElementById("base-video");
+vid.addEventListener("loadedmetadata", () => {
+  tl.eventCallback("onUpdate", () => {
+    const t = tl.time();
+    if (Math.abs(vid.currentTime - t) > 0.08) vid.currentTime = t;
+  });
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 200px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  img {
+    display: block;
+  }
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: rgba(228,224,216,0.25);
+    margin-top: 8px;
+  }
+  .asset-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+</style>
+</head>
+<body>
+  <div class="logo-row">
+    <div class="asset-group">
+      <img src="../assets/nightform-logo.png" height="40" alt="Nightform logo">
+      <div class="label">Full lockup</div>
+    </div>
+    <div class="asset-group">
+      <img src="../assets/nightform-wordmark.png" height="40" alt="Nightform wordmark">
+      <div class="label">Wordmark only</div>
+    </div>
+    <div class="asset-group">
+      <img src="../assets/nightform-icon.png" height="40" alt="Nightform icon">
+      <div class="label">Icon mark</div>
+    </div>
+  </div>
+</body>
+</html>

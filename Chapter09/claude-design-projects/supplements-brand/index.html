@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplements Extra — Premium Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ──────────────────────────────────────────── */
+    :root {
+      --bg:           #1a120b;
+      --bg-alt:       #13100a;
+      --bg-card:      #221509;
+      --gold:         #B8860B;
+      --gold-lt:      #d4a520;
+      --gold-faint:   rgba(184,134,11,.10);
+      --gold-border:  rgba(184,134,11,.22);
+      --text:         #f5f0e8;
+      --text-2:       #9a8b7a;
+      --text-3:       #5e5041;
+      --f-display:    'Cormorant Garant', Georgia, serif;
+      --f-body:       'Outfit', system-ui, sans-serif;
+    }
+
+    /* ── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--f-body);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 64px;
+      transition: background .4s, border-color .4s, backdrop-filter .4s;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.stuck {
+      background: rgba(26,18,11,.94);
+      backdrop-filter: blur(18px);
+      border-color: var(--gold-border);
+    }
+    .nav-logo {
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .nav-logo em { color: var(--gold); font-style: normal; }
+    .nav-links { display: flex; gap: 40px; }
+    .nav-links a {
+      font-family: var(--f-body);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      display: inline-block;
+      padding: 10px 26px;
+      background: var(--gold);
+      color: #0a0600;
+      font-family: var(--f-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: background .25s, transform .2s, box-shadow .25s;
+    }
+    .nav-cta:hover { background: var(--gold-lt); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(184,134,11,.35); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 56% 44%;
+      grid-template-rows: 1fr auto;
+      align-items: center;
+      padding: 130px 64px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 64px; right: 64px;
+      height: 1px;
+      background: var(--gold-border);
+    }
+    .hero-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .pt {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: pt-rise linear infinite;
+    }
+    @keyframes pt-rise {
+      0%   { opacity:0; transform: translateY(0) scale(0); }
+      8%   { opacity:.5; transform: translateY(-15px) scale(1); }
+      90%  { opacity:.1; }
+      100% { opacity:0; transform: translateY(-240px) scale(.3); }
+    }
+
+    /* ── text column ── */
+    .hero-text {
+      grid-column: 1;
+      grid-row: 1;
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      padding-right: 48px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--f-body);
+      font-size: 11px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fade-up .6s ease forwards .1s;
+      margin-bottom: 30px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-title {
+      font-family: var(--f-display);
+      line-height: 1.01;
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fade-up .85s ease forwards .28s;
+    }
+    .hero-title .l1 {
+      display: block;
+      font-size: clamp(50px, 5.8vw, 82px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-2);
+      letter-spacing: .01em;
+    }
+    .hero-title .l2 {
+      display: block;
+      font-size: clamp(58px, 6.8vw, 96px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -.005em;
+    }
+    .hero-title .l3 {
+      display: block;
+      font-size: clamp(66px, 7.8vw, 110px);
+      font-style: normal;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -.02em;
+    }
+    .hero-sub {
+      font-family: var(--f-body);
+      font-size: clamp(14px, 1.15vw, 16px);
+      color: var(--text-2);
+      max-width: 420px;
+      font-weight: 300;
+      line-height: 1.88;
+      opacity: 0;
+      animation: fade-up .85s ease forwards .52s;
+      margin-bottom: 40px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      opacity: 0;
+      animation: fade-up .85s ease forwards .72s;
+    }
+
+    /* ── visual column ── */
+    .hero-visual {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: fade-in 1.1s ease forwards .45s;
+    }
+    .hero-visual svg { width: 100%; max-width: 460px; height: auto; }
+
+    /* ── stats bar ── */
+    .hero-stats {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      display: flex;
+      gap: 56px;
+      padding-top: 44px;
+      margin-top: 36px;
+      border-top: 1px solid var(--gold-border);
+      opacity: 0;
+      animation: fade-up .85s ease forwards 1.0s;
+      position: relative;
+      z-index: 2;
+    }
+    .hs-num {
+      font-family: var(--f-display);
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .hs-lbl {
+      font-family: var(--f-body);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-top: 7px;
+    }
+
+    /* ── shared buttons ── */
+    .btn-gold {
+      padding: 15px 40px;
+      background: var(--gold);
+      color: #0a0600;
+      font-family: var(--f-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      display: inline-block;
+    }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(184,134,11,.38); }
+    .btn-ghost {
+      font-family: var(--f-body);
+      font-size: 13px;
+      color: var(--text-2);
+      letter-spacing: .05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .25s;
+    }
+    .btn-ghost svg { transition: transform .25s; }
+    .btn-ghost:hover { color: var(--gold); }
+    .btn-ghost:hover svg { transform: translateX(5px); }
+
+    @keyframes fade-up { to { opacity:1; transform:translateY(0); } }
+    @keyframes fade-in { to { opacity:1; } }
+
+    /* ── SECTION SHARED ──────────────────────────────────── */
+    .sec { padding: 110px 64px; }
+    .sec-alt { background: var(--bg-alt); border-top: 1px solid var(--gold-border); border-bottom: 1px solid var(--gold-border); }
+    .eyebrow {
+      font-family: var(--f-body);
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      font-family: var(--f-display);
+      font-size: clamp(38px, 4.5vw, 64px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -.01em;
+    }
+    .gold-line { width: 48px; height: 1px; background: var(--gold); margin: 20px 0 0; }
+
+    /* ── PRODUCTS ────────────────────────────────────────── */
+    .products-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .p-card {
+      background: var(--bg-card);
+      padding: 36px 36px 36px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color .35s, background .35s, transform .35s, box-shadow .35s;
+    }
+    .p-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold-faint) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .p-card:hover {
+      border-color: var(--gold-border);
+      background: #261a0e;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 0 1px var(--gold-border);
+      z-index: 1;
+    }
+    .p-card:hover::after { opacity: 1; }
+    .p-card:hover .p-bottle { transform: translateY(-6px) scale(1.04); }
+
+    .p-bottle {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 164px;
+      margin-bottom: 26px;
+      position: relative;
+      z-index: 1;
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .p-bottle svg { height: 100%; width: auto; filter: drop-shadow(0 10px 28px rgba(0,0,0,.5)); }
+
+    .p-tag {
+      font-family: var(--f-body);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      position: relative; z-index: 1;
+    }
+    .p-name {
+      font-family: var(--f-display);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      margin-bottom: 10px;
+      position: relative; z-index: 1;
+    }
+    .p-desc {
+      font-family: var(--f-body);
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.78;
+      margin-bottom: 28px;
+      position: relative; z-index: 1;
+      font-weight: 300;
+    }
+    .p-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative; z-index: 1;
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding-top: 20px;
+    }
+    .p-price {
+      font-family: var(--f-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .p-btn {
+      border: 1px solid var(--gold-border);
+      color: var(--text-2);
+      padding: 9px 20px;
+      font-family: var(--f-body);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: all .25s;
+    }
+    .p-card:hover .p-btn { border-color: var(--gold); color: var(--gold); background: var(--gold-faint); }
+
+    /* ── BENEFITS ────────────────────────────────────────── */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+      margin-top: 64px;
+    }
+    .benefit-list { display: flex; flex-direction: column; gap: 40px; }
+    .benefit-item { display: flex; gap: 24px; align-items: flex-start; }
+    .b-num {
+      font-family: var(--f-display);
+      font-size: 52px;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(184,134,11,.18);
+      line-height: 1;
+      min-width: 52px;
+    }
+    .b-title {
+      font-family: var(--f-display);
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -.01em;
+    }
+    .b-desc { font-family: var(--f-body); font-size: 14px; color: var(--text-2); line-height: 1.82; font-weight: 300; }
+    .benefits-visual { position: relative; height: 520px; }
+    .benefits-visual svg { width: 100%; height: 100%; display: block; }
+
+    /* ── TESTIMONIALS ────────────────────────────────────── */
+    .testi-head { text-align: center; margin-bottom: 56px; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .t-card {
+      background: var(--bg-card);
+      padding: 40px;
+      transition: border-color .3s;
+      border: 1px solid transparent;
+    }
+    .t-card:hover { border-color: var(--gold-border); }
+    .stars { color: var(--gold); font-size: 14px; letter-spacing: 3px; margin-bottom: 20px; }
+    .t-quote {
+      font-family: var(--f-display);
+      font-size: 18px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-2);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .t-author { display: flex; align-items: center; gap: 14px; }
+    .t-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gold-faint);
+      border: 1px solid var(--gold-border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-body);
+      font-size: 12px; font-weight: 600;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .t-name { font-family: var(--f-body); font-size: 14px; font-weight: 500; }
+    .t-role { font-family: var(--f-body); font-size: 11px; color: var(--text-3); letter-spacing: .06em; margin-top: 2px; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      padding: 44px 64px;
+      border-top: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ft-logo { font-family: var(--f-body); font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .ft-logo em { color: var(--gold); font-style: normal; }
+    .ft-copy { font-family: var(--f-body); font-size: 12px; color: var(--text-3); }
+    .ft-links { display: flex; gap: 28px; }
+    .ft-links a { font-family: var(--f-body); font-size: 12px; color: var(--text-3); letter-spacing: .05em; transition: color .25s; }
+    .ft-links a:hover { color: var(--gold); }
+
+    /* ── SCROLL REVEAL ───────────────────────────────────── */
+    .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .rv.on { opacity: 1; transform: translateY(0); }
+    .rv-d1 { transition-delay: .1s; }
+    .rv-d2 { transition-delay: .2s; }
+    .rv-d3 { transition-delay: .3s; }
+    .rv-d4 { transition-delay: .4s; }
+    .rv-d5 { transition-delay: .5s; }
+
+    /* ── TWEAKS ──────────────────────────────────────────── */
+    #tweaks {
+      display: none;
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 9999;
+      background: #1e1509;
+      border: 1px solid var(--gold-border);
+      padding: 28px;
+      width: 280px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.7);
+    }
+    #tweaks h3 {
+      font-family: var(--f-body);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    #tweaks h3 button { font-size: 18px; color: var(--text-3); line-height: 1; transition: color .2s; }
+    #tweaks h3 button:hover { color: var(--text); }
+    .tw-row { margin-bottom: 20px; }
+    .tw-lbl { font-family: var(--f-body); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); margin-bottom: 10px; display: block; }
+    .tw-swatches { display: flex; gap: 8px; }
+    .tw-swatch { width: 32px; height: 32px; border-radius: 2px; cursor: pointer; border: 2px solid transparent; transition: border-color .2s, transform .2s; }
+    .tw-swatch:hover { transform: scale(1.1); }
+    .tw-swatch.active { border-color: var(--text); }
+    .tw-options { display: flex; gap: 6px; }
+    .tw-opt {
+      flex: 1; padding: 8px 0;
+      font-family: var(--f-body);
+      font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-3);
+      border: 1px solid var(--gold-border);
+      text-align: center; cursor: pointer; transition: all .2s;
+    }
+    .tw-opt.active, .tw-opt:hover { color: var(--gold); border-color: var(--gold); background: var(--gold-faint); }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">Supplements <em>Extra</em></div>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#benefits">Why Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <a href="#products" class="nav-cta">Shop Now</a>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-particles" id="pts"></div>
+
+    <!-- Left: text -->
+    <div class="hero-text">
+      <p class="hero-eyebrow">Precision Wellness</p>
+
+      <h1 class="hero-title">
+        <span class="l1">Formulated</span>
+        <span class="l2">Without</span>
+        <span class="l3">Compromise.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Six bioavailable formulas built for those who take their performance seriously. Every ingredient verified. Every formula clinically validated.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#products" class="btn-gold">Shop Collection</a>
+        <a href="#benefits" class="btn-ghost">
+          Our standards
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: bottle visual -->
+    <div class="hero-visual">
+      <svg viewBox="0 0 460 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hglow" cx="50%" cy="52%" r="50%">
+            <stop offset="0%" stop-color="#B8860B" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#B8860B" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="230" cy="280" rx="210" ry="225" fill="url(#hglow)"/>
+        <circle cx="230" cy="278" r="200" fill="none" stroke="rgba(184,134,11,0.09)" stroke-width="1" stroke-dasharray="3 10"/>
+        <circle cx="230" cy="278" r="186" fill="none" stroke="rgba(184,134,11,0.06)" stroke-width="1"/>
+
+        <!-- Left: D3 bottle, tilted left -->
+        <g transform="translate(52,115) rotate(-9,55,120)">
+          <rect x="24" y="0" width="62" height="18" rx="6" fill="rgba(212,165,32,0.22)" stroke="rgba(212,165,32,0.48)" stroke-width="1.3"/>
+          <rect x="32" y="16" width="46" height="18" rx="3" fill="rgba(212,165,32,0.14)" stroke="rgba(212,165,32,0.36)" stroke-width="1.1"/>
+          <rect x="8"  y="32" width="94" height="136" rx="14" fill="rgba(212,165,32,0.07)" stroke="rgba(212,165,32,0.27)" stroke-width="1.3"/>
+          <rect x="17" y="58" width="76" height="70" rx="3" fill="rgba(212,165,32,0.04)" stroke="rgba(212,165,32,0.13)" stroke-width="1"/>
+          <text x="55" y="80"  text-anchor="middle" fill="rgba(212,165,32,0.5)"  font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">VITAMIN</text>
+          <text x="55" y="110" text-anchor="middle" fill="rgba(212,165,32,0.96)" font-family="'Outfit',sans-serif" font-size="30" font-weight="700">D3</text>
+          <circle cx="29" cy="153" r="5" fill="rgba(212,165,32,0.17)" stroke="rgba(212,165,32,0.33)" stroke-width="1"/>
+          <circle cx="55" cy="159" r="5" fill="rgba(212,165,32,0.17)" stroke="rgba(212,165,32,0.33)" stroke-width="1"/>
+          <circle cx="81" cy="153" r="5" fill="rgba(212,165,32,0.17)" stroke="rgba(212,165,32,0.33)" stroke-width="1"/>
+        </g>
+
+        <!-- Center: Omega-3, upright, tallest -->
+        <g transform="translate(168,62)">
+          <rect x="21" y="0" width="74" height="22" rx="7" fill="rgba(74,143,217,0.22)" stroke="rgba(74,143,217,0.48)" stroke-width="1.3"/>
+          <rect x="30" y="20" width="56" height="20" rx="4" fill="rgba(74,143,217,0.14)" stroke="rgba(74,143,217,0.36)" stroke-width="1.1"/>
+          <rect x="6"  y="38" width="104" height="166" rx="15" fill="rgba(74,143,217,0.08)" stroke="rgba(74,143,217,0.28)" stroke-width="1.4"/>
+          <rect x="14" y="68" width="88" height="76" rx="3" fill="rgba(74,143,217,0.04)" stroke="rgba(74,143,217,0.13)" stroke-width="1"/>
+          <text x="58" y="92"  text-anchor="middle" fill="rgba(74,143,217,0.5)"  font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">ULTRA-PURE</text>
+          <text x="58" y="124" text-anchor="middle" fill="rgba(74,143,217,0.96)" font-family="'Outfit',sans-serif" font-size="32" font-weight="700">Ω3</text>
+          <ellipse cx="28"  cy="191" rx="8" ry="5" fill="rgba(74,143,217,0.17)" stroke="rgba(74,143,217,0.33)" stroke-width="1"/>
+          <ellipse cx="58"  cy="197" rx="8" ry="5" fill="rgba(74,143,217,0.17)" stroke="rgba(74,143,217,0.33)" stroke-width="1"/>
+          <ellipse cx="88"  cy="191" rx="8" ry="5" fill="rgba(74,143,217,0.17)" stroke="rgba(74,143,217,0.33)" stroke-width="1"/>
+        </g>
+
+        <!-- Right: Magnesium, tilted right -->
+        <g transform="translate(312,122) rotate(9,55,115)">
+          <rect x="22" y="0" width="64" height="18" rx="6" fill="rgba(155,109,212,0.22)" stroke="rgba(155,109,212,0.48)" stroke-width="1.3"/>
+          <rect x="30" y="16" width="48" height="18" rx="3" fill="rgba(155,109,212,0.14)" stroke="rgba(155,109,212,0.36)" stroke-width="1.1"/>
+          <rect x="8"  y="32" width="92" height="128" rx="13" fill="rgba(155,109,212,0.07)" stroke="rgba(155,109,212,0.27)" stroke-width="1.3"/>
+          <rect x="16" y="56" width="76" height="66" rx="3" fill="rgba(155,109,212,0.04)" stroke="rgba(155,109,212,0.13)" stroke-width="1"/>
+          <text x="54" y="77"  text-anchor="middle" fill="rgba(155,109,212,0.5)"  font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">GLYCINATE</text>
+          <text x="54" y="106" text-anchor="middle" fill="rgba(155,109,212,0.96)" font-family="'Outfit',sans-serif" font-size="28" font-weight="700">Mg</text>
+          <circle cx="28"  cy="145" r="5" fill="rgba(155,109,212,0.17)" stroke="rgba(155,109,212,0.33)" stroke-width="1"/>
+          <circle cx="54"  cy="151" r="5" fill="rgba(155,109,212,0.17)" stroke="rgba(155,109,212,0.33)" stroke-width="1"/>
+          <circle cx="80"  cy="145" r="5" fill="rgba(155,109,212,0.17)" stroke="rgba(155,109,212,0.33)" stroke-width="1"/>
+        </g>
+
+        <!-- Label chips -->
+        <rect x="16"  y="372" width="118" height="30" rx="3" fill="rgba(212,165,32,0.07)"  stroke="rgba(212,165,32,0.28)"  stroke-width="1"/>
+        <text x="75"  y="392" text-anchor="middle" fill="rgba(212,165,32,0.8)"  font-family="'Outfit',sans-serif" font-size="10" letter-spacing="1.8" font-weight="500">VITAMIN D3</text>
+        <rect x="171" y="424" width="118" height="30" rx="3" fill="rgba(74,143,217,0.07)"  stroke="rgba(74,143,217,0.28)"  stroke-width="1"/>
+        <text x="230" y="444" text-anchor="middle" fill="rgba(74,143,217,0.8)"  font-family="'Outfit',sans-serif" font-size="10" letter-spacing="1.8" font-weight="500">OMEGA-3</text>
+        <rect x="326" y="372" width="118" height="30" rx="3" fill="rgba(155,109,212,0.07)" stroke="rgba(155,109,212,0.28)" stroke-width="1"/>
+        <text x="385" y="392" text-anchor="middle" fill="rgba(155,109,212,0.8)" font-family="'Outfit',sans-serif" font-size="10" letter-spacing="1.8" font-weight="500">MAGNESIUM</text>
+
+        <!-- Ambient dots -->
+        <circle cx="152" cy="148" r="2.5" fill="rgba(184,134,11,0.45)"/>
+        <circle cx="356" cy="196" r="2.0" fill="rgba(184,134,11,0.35)"/>
+        <circle cx="74"  cy="310" r="1.8" fill="rgba(184,134,11,0.28)"/>
+        <circle cx="410" cy="330" r="2.2" fill="rgba(184,134,11,0.38)"/>
+        <circle cx="228" cy="474" r="1.6" fill="rgba(184,134,11,0.22)"/>
+        <circle cx="130" cy="420" r="1.4" fill="rgba(184,134,11,0.18)"/>
+        <circle cx="340" cy="450" r="1.8" fill="rgba(184,134,11,0.22)"/>
+      </svg>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats">
+      <div class="hs"><span class="hs-num" id="c1">0</span><span class="hs-lbl">Happy Customers</span></div>
+      <div class="hs"><span class="hs-num">99%</span><span class="hs-lbl">Pure Ingredients</span></div>
+      <div class="hs"><span class="hs-num">6</span><span class="hs-lbl">Premium Formulas</span></div>
+      <div class="hs"><span class="hs-num">GMP</span><span class="hs-lbl">Certified</span></div>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ──────────────────────────────────────────── -->
+  <section class="sec sec-alt" id="products">
+    <div class="products-head rv">
+      <div>
+        <p class="eyebrow">Our Collection</p>
+        <h2 class="sec-title">Premium<br>Supplements</h2>
+      </div>
+      <a href="#" class="btn-ghost">
+        View all
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Vitamin C -->
+      <div class="p-card rv rv-d1">
+        <div class="p-bottle">
+          <svg viewBox="0 0 110 172" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="1"  width="58" height="18" rx="6"  fill="rgba(224,120,32,0.22)" stroke="rgba(224,120,32,0.50)" stroke-width="1.3"/>
+            <rect x="34" y="17" width="42" height="17" rx="3"  fill="rgba(224,120,32,0.14)" stroke="rgba(224,120,32,0.38)" stroke-width="1.1"/>
+            <rect x="10" y="32" width="90" height="128" rx="14" fill="rgba(224,120,32,0.07)" stroke="rgba(224,120,32,0.28)" stroke-width="1.3"/>
+            <rect x="18" y="56" width="74" height="68"  rx="3"  fill="rgba(224,120,32,0.04)" stroke="rgba(224,120,32,0.13)" stroke-width="1"/>
+            <text x="55" y="78"  text-anchor="middle" fill="rgba(224,120,32,0.52)" font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">ASCORBIC</text>
+            <text x="55" y="111" text-anchor="middle" fill="rgba(224,120,32,0.97)" font-family="'Outfit',sans-serif" font-size="34" font-weight="700">C</text>
+            <circle cx="30"  cy="143" r="5" fill="rgba(224,120,32,0.17)" stroke="rgba(224,120,32,0.33)" stroke-width="1"/>
+            <circle cx="55"  cy="149" r="5" fill="rgba(224,120,32,0.17)" stroke="rgba(224,120,32,0.33)" stroke-width="1"/>
+            <circle cx="80"  cy="143" r="5" fill="rgba(224,120,32,0.17)" stroke="rgba(224,120,32,0.33)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p class="p-tag">Immunity · Antioxidant</p>
+        <div class="p-name">Vitamin C</div>
+        <p class="p-desc">High-potency ascorbic acid for immune system support, antioxidant protection, and collagen synthesis.</p>
+        <div class="p-foot">
+          <span class="p-price">$24.99</span>
+          <button class="p-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Vitamin D3 -->
+      <div class="p-card rv rv-d2">
+        <div class="p-bottle">
+          <svg viewBox="0 0 110 172" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="1"  width="58" height="18" rx="6"  fill="rgba(212,165,32,0.22)" stroke="rgba(212,165,32,0.50)" stroke-width="1.3"/>
+            <rect x="34" y="17" width="42" height="17" rx="3"  fill="rgba(212,165,32,0.14)" stroke="rgba(212,165,32,0.38)" stroke-width="1.1"/>
+            <rect x="10" y="32" width="90" height="128" rx="14" fill="rgba(212,165,32,0.07)" stroke="rgba(212,165,32,0.28)" stroke-width="1.3"/>
+            <rect x="18" y="56" width="74" height="68"  rx="3"  fill="rgba(212,165,32,0.04)" stroke="rgba(212,165,32,0.13)" stroke-width="1"/>
+            <text x="55" y="78"  text-anchor="middle" fill="rgba(212,165,32,0.52)" font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">VITAMIN</text>
+            <text x="55" y="111" text-anchor="middle" fill="rgba(212,165,32,0.97)" font-family="'Outfit',sans-serif" font-size="30" font-weight="700">D3</text>
+            <circle cx="30"  cy="143" r="5" fill="rgba(212,165,32,0.17)" stroke="rgba(212,165,32,0.33)" stroke-width="1"/>
+            <circle cx="55"  cy="149" r="5" fill="rgba(212,165,32,0.17)" stroke="rgba(212,165,32,0.33)" stroke-width="1"/>
+            <circle cx="80"  cy="143" r="5" fill="rgba(212,165,32,0.17)" stroke="rgba(212,165,32,0.33)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p class="p-tag">Bone Health · Mood</p>
+        <div class="p-name">Vitamin D3</div>
+        <p class="p-desc">Essential for calcium absorption, bone density, immune regulation, and seasonal mood support.</p>
+        <div class="p-foot">
+          <span class="p-price">$29.99</span>
+          <button class="p-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Omega-3 -->
+      <div class="p-card rv rv-d3">
+        <div class="p-bottle">
+          <svg viewBox="0 0 110 172" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="1"  width="58" height="18" rx="6"  fill="rgba(74,143,217,0.22)" stroke="rgba(74,143,217,0.50)" stroke-width="1.3"/>
+            <rect x="34" y="17" width="42" height="17" rx="3"  fill="rgba(74,143,217,0.14)" stroke="rgba(74,143,217,0.38)" stroke-width="1.1"/>
+            <rect x="10" y="32" width="90" height="128" rx="14" fill="rgba(74,143,217,0.07)"  stroke="rgba(74,143,217,0.28)"  stroke-width="1.3"/>
+            <rect x="18" y="56" width="74" height="68"  rx="3"  fill="rgba(74,143,217,0.04)"  stroke="rgba(74,143,217,0.13)"  stroke-width="1"/>
+            <text x="55" y="78"  text-anchor="middle" fill="rgba(74,143,217,0.52)"  font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">ULTRA-PURE</text>
+            <text x="55" y="111" text-anchor="middle" fill="rgba(74,143,217,0.97)"  font-family="'Outfit',sans-serif" font-size="30" font-weight="700">Ω3</text>
+            <ellipse cx="30"  cy="145" rx="8" ry="5" fill="rgba(74,143,217,0.17)" stroke="rgba(74,143,217,0.33)" stroke-width="1"/>
+            <ellipse cx="55"  cy="151" rx="8" ry="5" fill="rgba(74,143,217,0.17)" stroke="rgba(74,143,217,0.33)" stroke-width="1"/>
+            <ellipse cx="80"  cy="145" rx="8" ry="5" fill="rgba(74,143,217,0.17)" stroke="rgba(74,143,217,0.33)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p class="p-tag">Heart · Brain</p>
+        <div class="p-name">Omega-3</div>
+        <p class="p-desc">Ultra-pure fish oil rich in EPA &amp; DHA for cardiovascular health, cognitive function, and inflammation balance.</p>
+        <div class="p-foot">
+          <span class="p-price">$34.99</span>
+          <button class="p-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Magnesium -->
+      <div class="p-card rv rv-d4">
+        <div class="p-bottle">
+          <svg viewBox="0 0 110 172" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="1"  width="58" height="18" rx="6"  fill="rgba(155,109,212,0.22)" stroke="rgba(155,109,212,0.50)" stroke-width="1.3"/>
+            <rect x="34" y="17" width="42" height="17" rx="3"  fill="rgba(155,109,212,0.14)" stroke="rgba(155,109,212,0.38)" stroke-width="1.1"/>
+            <rect x="10" y="32" width="90" height="128" rx="14" fill="rgba(155,109,212,0.07)" stroke="rgba(155,109,212,0.28)" stroke-width="1.3"/>
+            <rect x="18" y="56" width="74" height="68"  rx="3"  fill="rgba(155,109,212,0.04)" stroke="rgba(155,109,212,0.13)" stroke-width="1"/>
+            <text x="55" y="78"  text-anchor="middle" fill="rgba(155,109,212,0.52)" font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">GLYCINATE</text>
+            <text x="55" y="111" text-anchor="middle" fill="rgba(155,109,212,0.97)" font-family="'Outfit',sans-serif" font-size="28" font-weight="700">Mg</text>
+            <circle cx="30"  cy="143" r="5" fill="rgba(155,109,212,0.17)" stroke="rgba(155,109,212,0.33)" stroke-width="1"/>
+            <circle cx="55"  cy="149" r="5" fill="rgba(155,109,212,0.17)" stroke="rgba(155,109,212,0.33)" stroke-width="1"/>
+            <circle cx="80"  cy="143" r="5" fill="rgba(155,109,212,0.17)" stroke="rgba(155,109,212,0.33)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p class="p-tag">Muscle · Sleep</p>
+        <div class="p-name">Magnesium</div>
+        <p class="p-desc">Bioavailable magnesium glycinate for muscle relaxation, deep sleep, and nervous system regulation.</p>
+        <div class="p-foot">
+          <span class="p-price">$27.99</span>
+          <button class="p-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Collagen — jar shape -->
+      <div class="p-card rv rv-d5">
+        <div class="p-bottle">
+          <svg viewBox="0 0 134 164" xmlns="http://www.w3.org/2000/svg">
+            <!-- lid -->
+            <rect x="18" y="8"  width="98" height="24" rx="6"  fill="rgba(196,92,138,0.22)" stroke="rgba(196,92,138,0.50)" stroke-width="1.3"/>
+            <!-- rim -->
+            <rect x="22" y="30" width="90" height="9"  rx="2"  fill="rgba(196,92,138,0.13)" stroke="rgba(196,92,138,0.30)" stroke-width="1"/>
+            <!-- body -->
+            <rect x="12" y="37" width="110" height="110" rx="12" fill="rgba(196,92,138,0.07)" stroke="rgba(196,92,138,0.27)" stroke-width="1.3"/>
+            <!-- label -->
+            <rect x="20" y="56"  width="94" height="68"  rx="3"  fill="rgba(196,92,138,0.04)" stroke="rgba(196,92,138,0.13)" stroke-width="1"/>
+            <text x="67" y="81"  text-anchor="middle" fill="rgba(196,92,138,0.52)" font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">MARINE</text>
+            <text x="67" y="104" text-anchor="middle" fill="rgba(196,92,138,0.97)" font-family="'Outfit',sans-serif" font-size="15" font-weight="700" letter-spacing="1.8">COLLAGEN</text>
+            <line x1="21"  y1="43"  x2="21"  y2="145" stroke="rgba(196,92,138,0.09)" stroke-width="1"/>
+            <line x1="113" y1="43"  x2="113" y2="145" stroke="rgba(196,92,138,0.09)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p class="p-tag">Skin · Joints</p>
+        <div class="p-name">Collagen</div>
+        <p class="p-desc">Marine collagen peptides for skin elasticity, joint comfort, and hair and nail strength.</p>
+        <div class="p-foot">
+          <span class="p-price">$49.99</span>
+          <button class="p-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Ashwagandha -->
+      <div class="p-card rv rv-d3">
+        <div class="p-bottle">
+          <svg viewBox="0 0 110 172" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="1"  width="58" height="18" rx="6"  fill="rgba(160,120,40,0.22)" stroke="rgba(160,120,40,0.50)" stroke-width="1.3"/>
+            <rect x="34" y="17" width="42" height="17" rx="3"  fill="rgba(160,120,40,0.14)" stroke="rgba(160,120,40,0.38)" stroke-width="1.1"/>
+            <rect x="10" y="32" width="90" height="128" rx="14" fill="rgba(160,120,40,0.07)" stroke="rgba(160,120,40,0.28)" stroke-width="1.3"/>
+            <rect x="18" y="56" width="74" height="68"  rx="3"  fill="rgba(160,120,40,0.04)" stroke="rgba(160,120,40,0.13)" stroke-width="1"/>
+            <text x="55" y="78"  text-anchor="middle" fill="rgba(160,120,40,0.52)" font-family="'Outfit',sans-serif" font-size="7"  letter-spacing="2.2" font-weight="500">KSM-66®</text>
+            <text x="55" y="101" text-anchor="middle" fill="rgba(160,120,40,0.97)" font-family="'Outfit',sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">ASHWA-</text>
+            <text x="55" y="116" text-anchor="middle" fill="rgba(160,120,40,0.97)" font-family="'Outfit',sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">GANDHA</text>
+            <circle cx="30"  cy="143" r="5" fill="rgba(160,120,40,0.17)" stroke="rgba(160,120,40,0.33)" stroke-width="1"/>
+            <circle cx="55"  cy="149" r="5" fill="rgba(160,120,40,0.17)" stroke="rgba(160,120,40,0.33)" stroke-width="1"/>
+            <circle cx="80"  cy="143" r="5" fill="rgba(160,120,40,0.17)" stroke="rgba(160,120,40,0.33)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p class="p-tag">Stress · Energy</p>
+        <div class="p-name">Ashwagandha</div>
+        <p class="p-desc">KSM-66® extract standardised for withanolides — reduces cortisol, combats fatigue, and builds resilience.</p>
+        <div class="p-foot">
+          <span class="p-price">$32.99</span>
+          <button class="p-btn">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── BENEFITS ───────────────────────────────────────────── -->
+  <section class="sec" id="benefits">
+    <div class="rv">
+      <p class="eyebrow">Why Choose Us</p>
+      <h2 class="sec-title">The Supplements Extra<br>Difference</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-list">
+        <div class="benefit-item rv rv-d1">
+          <div class="b-num">01</div>
+          <div>
+            <div class="b-title">Third-Party Tested</div>
+            <p class="b-desc">Every batch is independently verified by certified laboratories for purity, potency, and safety — no exceptions, no shortcuts.</p>
+          </div>
+        </div>
+        <div class="benefit-item rv rv-d2">
+          <div class="b-num">02</div>
+          <div>
+            <div class="b-title">Premium Bioavailability</div>
+            <p class="b-desc">We source the most absorbable forms of each nutrient so your body actually uses what you take — not just what's on the label.</p>
+          </div>
+        </div>
+        <div class="benefit-item rv rv-d3">
+          <div class="b-num">03</div>
+          <div>
+            <div class="b-title">No Fillers. No Compromise.</div>
+            <p class="b-desc">Clean labels only. No artificial colours, no unnecessary binders or additives — just what your body needs, nothing more.</p>
+          </div>
+        </div>
+        <div class="benefit-item rv rv-d4">
+          <div class="b-num">04</div>
+          <div>
+            <div class="b-title">Science-Backed Formulas</div>
+            <p class="b-desc">Our formulations are developed with nutritionists and physicians, grounded in peer-reviewed clinical research.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="benefits-visual rv rv-d2">
+        <svg viewBox="0 0 480 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="diag" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="14" stroke="rgba(184,134,11,.09)" stroke-width="7"/>
+            </pattern>
+          </defs>
+          <rect width="480" height="520" fill="url(#diag)" rx="2"/>
+          <rect x="1" y="1" width="478" height="518" fill="none" stroke="rgba(184,134,11,.16)" stroke-width="1" rx="2"/>
+          <text x="240" y="248" text-anchor="middle" fill="rgba(184,134,11,.32)" font-family="'Outfit',sans-serif" font-size="11" letter-spacing="3">PRODUCT IMAGERY</text>
+          <text x="240" y="272" text-anchor="middle" fill="rgba(184,134,11,.18)" font-family="'Outfit',sans-serif" font-size="10" letter-spacing="1.5">supplement flat lay · studio photography</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ───────────────────────────────────────── -->
+  <section class="sec sec-alt" id="testimonials">
+    <div class="testi-head rv">
+      <p class="eyebrow">Customer Reviews</p>
+      <h2 class="sec-title">What Our Customers Say</h2>
+    </div>
+
+    <div class="testi-grid">
+      <div class="t-card rv rv-d1">
+        <div class="stars">★★★★★</div>
+        <p class="t-quote">"After three months on the Magnesium and Ashwagandha, my sleep has completely transformed. I wake up rested for the first time in years."</p>
+        <div class="t-author">
+          <div class="t-avatar">SL</div>
+          <div>
+            <div class="t-name">Sarah L.</div>
+            <div class="t-role">Verified Customer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card rv rv-d2">
+        <div class="stars">★★★★★</div>
+        <p class="t-quote">"The Omega-3 and Vitamin D3 stack is exceptional. I genuinely feel the difference in energy and mental clarity throughout the day."</p>
+        <div class="t-author">
+          <div class="t-avatar">MR</div>
+          <div>
+            <div class="t-name">Marcus R.</div>
+            <div class="t-role">Verified Customer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card rv rv-d3">
+        <div class="stars">★★★★★</div>
+        <p class="t-quote">"The Collagen peptides have noticeably improved my skin and joint comfort within weeks. Premium quality, clean ingredients — this is what supplements should be."</p>
+        <div class="t-author">
+          <div class="t-avatar">JK</div>
+          <div>
+            <div class="t-name">Jennifer K.</div>
+            <div class="t-role">Verified Customer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="ft-logo">Supplements <em>Extra</em></div>
+    <p class="ft-copy">© 2026 Supplements Extra. All rights reserved.</p>
+    <nav class="ft-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </nav>
+  </footer>
+
+  <!-- ── TWEAKS ─────────────────────────────────────────────── -->
+  <div id="tweaks">
+    <h3>
+      Tweaks
+      <button onclick="closeTweaks()" aria-label="Close">×</button>
+    </h3>
+
+    <div class="tw-row">
+      <span class="tw-lbl">Gold Tone</span>
+      <div class="tw-swatches">
+        <div class="tw-swatch active" style="background:#B8860B;" data-gold="#B8860B" data-gold-lt="#d4a520" onclick="setGold(this)" title="Deep Antique"></div>
+        <div class="tw-swatch" style="background:#C9A84C;" data-gold="#C9A84C" data-gold-lt="#debb6a" onclick="setGold(this)" title="Classic Gold"></div>
+        <div class="tw-swatch" style="background:#E8C87A;" data-gold="#E8C87A" data-gold-lt="#f0d890" onclick="setGold(this)" title="Champagne"></div>
+      </div>
+    </div>
+
+    <div class="tw-row">
+      <span class="tw-lbl">Background</span>
+      <div class="tw-swatches">
+        <div class="tw-swatch active" style="background:#1a120b;" data-bg="#1a120b" data-bg-alt="#13100a" data-bg-card="#221509" onclick="setBg(this)" title="Dark Warm"></div>
+        <div class="tw-swatch" style="background:#0a0a0a;" data-bg="#0a0a0a" data-bg-alt="#080808" data-bg-card="#121212" onclick="setBg(this)" title="Near Black"></div>
+        <div class="tw-swatch" style="background:#111827;" data-bg="#111827" data-bg-alt="#0d1420" data-bg-card="#18212f" onclick="setBg(this)" title="Deep Navy"></div>
+      </div>
+    </div>
+
+    <div class="tw-row">
+      <span class="tw-lbl">Hero Heading</span>
+      <div class="tw-options">
+        <div class="tw-opt active" onclick="setHero('default',this)">3-line</div>
+        <div class="tw-opt" onclick="setHero('compact',this)">Compact</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ── sticky nav ──────────────────────────────────── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('stuck', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ── hero particles ───────────────────────────────── */
+    const pts = document.getElementById('pts');
+    for (let i = 0; i < 24; i++) {
+      const d = document.createElement('div');
+      d.className = 'pt';
+      const s = 1 + Math.random() * 2.4;
+      d.style.cssText = `
+        left:${2 + Math.random() * 96}%;
+        top:${30 + Math.random() * 55}%;
+        width:${s}px; height:${s}px;
+        animation-duration:${6 + Math.random() * 10}s;
+        animation-delay:${Math.random() * 9}s;
+      `;
+      pts.appendChild(d);
+    }
+
+    /* ── count-up ────────────────────────────────────── */
+    const c1 = document.getElementById('c1');
+    function countUp(el, target, dur = 2200) {
+      const start = Date.now();
+      (function tick() {
+        const p = Math.min((Date.now() - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const val = Math.floor(ease * target);
+        el.textContent = val >= 1000 ? Math.floor(val / 1000) + 'K+' : val;
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = '50K+';
+      })();
+    }
+    setTimeout(() => countUp(c1, 50000), 1200);
+
+    /* ── scroll reveal ───────────────────────────────── */
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('on'); ro.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+    /* ── tweaks protocol ─────────────────────────────── */
+    window.addEventListener('message', e => {
+      if (e.data?.type === '__activate_edit_mode')   document.getElementById('tweaks').style.display = 'block';
+      if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks').style.display = 'none';
+    });
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+    function closeTweaks() {
+      document.getElementById('tweaks').style.display = 'none';
+      window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+    }
+
+    function setGold(el) {
+      document.querySelectorAll('[data-gold]').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      const r = document.documentElement.style;
+      r.setProperty('--gold', el.dataset.gold);
+      r.setProperty('--gold-lt', el.dataset.goldLt);
+      r.setProperty('--gold-faint', hexFaint(el.dataset.gold, .10));
+      r.setProperty('--gold-border', hexFaint(el.dataset.gold, .22));
+    }
+
+    function setBg(el) {
+      document.querySelectorAll('[data-bg]').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      const r = document.documentElement.style;
+      r.setProperty('--bg', el.dataset.bg);
+      r.setProperty('--bg-alt', el.dataset.bgAlt);
+      r.setProperty('--bg-card', el.dataset.bgCard);
+    }
+
+    function setHero(mode, el) {
+      document.querySelectorAll('.tw-opt').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+      const l1 = document.querySelector('.hero-title .l1');
+      const l2 = document.querySelector('.hero-title .l2');
+      if (mode === 'compact') {
+        l1.style.display = 'none';
+        l2.style.fontSize = 'clamp(42px,5vw,70px)';
+      } else {
+        l1.style.display = '';
+        l2.style.fontSize = '';
+      }
+    }
+
+    function hexFaint(hex, alpha) {
+      const r = parseInt(hex.slice(1,3),16);
+      const g = parseInt(hex.slice(3,5),16);
+      const b = parseInt(hex.slice(5,7),16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+  </script>
+</body>
+</html>

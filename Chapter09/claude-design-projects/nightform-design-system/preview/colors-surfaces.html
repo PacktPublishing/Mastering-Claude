@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 200px;
+    justify-content: center;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .surface-demo {
+    flex: 1;
+    height: 44px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border: 0.5px solid rgba(228,224,216,0.10);
+  }
+  .surface-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(228,224,216,0.55);
+    flex: 1;
+  }
+  .surface-hex {
+    font-size: 10px;
+    color: rgba(228,224,216,0.35);
+  }
+  .label-col {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(228,224,216,0.3);
+    width: 80px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="label-col">Base</div>
+    <div class="surface-demo" style="background:#0A0E1A; border-color: rgba(228,224,216,0.20);">
+      <span class="surface-name">Midnight</span>
+      <span class="surface-hex">#0A0E1A</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="label-col">Raised</div>
+    <div class="surface-demo" style="background:#141824;">
+      <span class="surface-name">Fog</span>
+      <span class="surface-hex">#141824</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="label-col">Elevated</div>
+    <div class="surface-demo" style="background:#1E2438;">
+      <span class="surface-name">Mist</span>
+      <span class="surface-hex">#1E2438</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="label-col">Hairline</div>
+    <div class="surface-demo" style="background:transparent; border: 0.5px solid rgba(228,224,216,0.10); position:relative;">
+      <span class="surface-name">Border</span>
+      <span class="surface-hex">smoke / 10%</span>
+    </div>
+  </div>
+</body>
+</html>

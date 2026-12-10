@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nightform — app prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #060810; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  #root { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  button { -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="tokens.jsx"></script>
+<script type="text/babel" src="MorningScreen.jsx"></script>
+<script type="text/babel" src="WeeklyReport.jsx"></script>
+<script type="text/babel" src="NightformIndex.jsx"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+/* ── Bottom navigation ─────────────────────────────────────── */
+function BottomNav({ screen, onNav }) {
+  const tabs = [
+    { id: 'today', label: 'Today' },
+    { id: 'week',  label: 'Week'  },
+    { id: 'index', label: 'Index' },
+  ];
+
+  return (
+    <div style={{
+      display: 'flex',
+      borderTop: `0.5px solid ${NF.hairline}`,
+      background: NF.midnight,
+      flexShrink: 0,
+    }}>
+      {tabs.map((t, i) => (
+        <button
+          key={t.id}
+          onClick={() => onNav(t.id)}
+          style={{
+            flex: 1,
+            fontFamily: F.mono,
+            fontSize: 9,
+            textTransform: 'uppercase',
+            letterSpacing: '0.10em',
+            color: screen === t.id ? NF.smoke : NF.ember,
+            background: 'transparent',
+            border: 'none',
+            borderRight: i < tabs.length - 1 ? `0.5px solid ${NF.hairline}` : 'none',
+            padding: '11px 0 13px',
+            cursor: 'pointer',
+            transition: 'color 200ms ease',
+          }}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ── App shell ─────────────────────────────────────────────── */
+function NightformApp() {
+  const [screen, setScreen] = useState('today');
+
+  const screenMap = {
+    today: <MorningScreen onNavigate={setScreen} />,
+    week:  <WeeklyReport />,
+    index: <NightformIndex />,
+  };
+
+  return (
+    <div style={{
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      background: NF.midnight,
+      overflow: 'hidden',
+    }}>
+      <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
+        {screenMap[screen]}
+      </div>
+      <BottomNav screen={screen} onNav={setScreen} />
+    </div>
+  );
+}
+
+/* ── Root mount ────────────────────────────────────────────── */
+const DEVICE_W = 390;
+const DEVICE_H = 844;
+
+function Root() {
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const update = () => {
+      const s = Math.min(
+        (window.innerWidth  * 0.92) / DEVICE_W,
+        (window.innerHeight * 0.96) / DEVICE_H,
+        1
+      );
+      setScale(s);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  return (
+    <div style={{ transform: `scale(${scale})`, transformOrigin: 'center center' }}>
+      <IOSDevice dark={true} width={DEVICE_W} height={DEVICE_H}>
+        <NightformApp />
+      </IOSDevice>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Root />);
+</script>
+</body>
+</html>

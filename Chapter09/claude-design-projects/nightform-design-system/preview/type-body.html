@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 200px;
+    justify-content: center;
+  }
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .specimen {
+    font-family: 'DM Sans', Helvetica, sans-serif;
+    color: #E4E0D8;
+    line-height: 1.5;
+  }
+  .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(228,224,216,0.28);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .divider {
+    height: 0.5px;
+    background: rgba(228,224,216,0.10);
+  }
+  .sub-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(228,224,216,0.22);
+    border: 0.5px solid rgba(228,224,216,0.12);
+    border-radius: 2px;
+    padding: 2px 6px;
+    width: fit-content;
+  }
+</style>
+</head>
+<body>
+  <div class="sub-note">⚠ Söhne substituted with DM Sans</div>
+  <div class="row">
+    <div class="specimen" style="font-size:17px; font-weight:400;">Your HRV was lower than your 28-day average. Rest today.</div>
+    <div class="meta">17px · 400 · Body / Morning sentence</div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div class="specimen" style="font-size:15px; font-weight:400; color:rgba(228,224,216,0.55);">Sleep efficiency 91% · 7h 42m · 4 stages tracked</div>
+    <div class="meta">15px · 400 · Small / Secondary</div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div class="specimen" style="font-size:13px; font-weight:400; color:rgba(228,224,216,0.40);">Updated at 06:30 this morning</div>
+    <div class="meta">13px · 400 · Caption</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,234 @@
+/*
+ * Nightform Design System — Colors & Type
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Fonts:
+ *   Fraunces (Light 300) — Google Fonts  → headlines, recovery number
+ *   DM Sans               — Google Fonts  → UI prose body ⚠️ SUBSTITUTION: 
+ *                           Production should use Söhne (Klim Type Foundry)
+ *   JetBrains Mono        — Google Fonts  → all numbers, data labels
+ *
+ * Import in your HTML:
+ * @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@300&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+ */
+
+/* ─── BASE PALETTE ─────────────────────────────────────────────────────────── */
+:root {
+  /* Core brand colors */
+  --midnight:  #0A0E1A;   /* The world. Background of everything. */
+  --halo:      #8FAFC8;   /* Cold steel-blue. Recovery number accent. */
+  --moonlight: #EDE8DC;   /* Warm paper cream. CTAs and pull quotes. */
+
+  /* Text colors */
+  --smoke:     #E4E0D8;               /* Primary text on Midnight */
+  --ash:       rgba(228,224,216,0.55); /* Secondary text */
+  --ember:     rgba(228,224,216,0.30); /* Tertiary / disabled */
+
+  /* Surface elevation (never shadow — elevation via color only) */
+  --surface-base:     #0A0E1A;   /* = Midnight */
+  --surface-raised:   #141824;   /* Cards, drawers, modals */
+  --surface-elevated: #1E2438;   /* Tooltips, popovers, most-elevated */
+
+  /* Border (0.5px hairline — the only border weight used) */
+  --hairline:  rgba(228,224,216,0.10);
+  --hairline-strong: rgba(228,224,216,0.18); /* Slightly more visible on elevated surfaces */
+
+  /* Semantic — NEVER use success/error/warning */
+  --recovered: #3D90BE;   /* High recovery  70–100. Deep steel blue.  */
+  --caution:   #C4870A;   /* Mid recovery   40–69. Deep amber.        */
+  --strain:    #C03535;   /* Low recovery   0–39.  Deep red.          */
+
+  /* Semantic with opacity (for backgrounds / rings) */
+  --recovered-subtle: rgba( 61,144,190,0.12);
+  --caution-subtle:   rgba(196,135, 10,0.12);
+  --strain-subtle:    rgba(192, 53, 53,0.12);
+}
+
+/* ─── TYPOGRAPHY TOKENS ────────────────────────────────────────────────────── */
+:root {
+  /* Font families */
+  --font-display: 'Fraunces', Georgia, serif;     /* Weight 300 only */
+  --font-body:    'DM Sans', Helvetica, sans-serif; /* ⚠️ Sub for Söhne */
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  /* Font weights */
+  --weight-display: 300;
+  --weight-body:    400;
+  --weight-body-med: 500;
+  --weight-mono:    400;
+
+  /* Type scale */
+  --text-recovery: 144px;  /* Morning recovery number */
+  --text-display:   48px;  /* H1 / hero headlines */
+  --text-h2:        32px;  /* Section headers */
+  --text-h3:        24px;  /* Sub-headers */
+  --text-body:      17px;  /* Primary UI prose (morning sentence) */
+  --text-small:     15px;  /* Secondary body */
+  --text-caption:   13px;  /* Captions, meta */
+  --text-label:     11px;  /* ALL CAPS labels, data keys */
+
+  /* Letter spacing */
+  --tracking-display: -0.03em;
+  --tracking-h1:      -0.02em;
+  --tracking-h2:      -0.01em;
+  --tracking-label:    0.10em;  /* Used with ALL CAPS */
+  --tracking-mono:     0.02em;
+
+  /* Line heights */
+  --leading-tight:  1.1;
+  --leading-normal: 1.6;
+  --leading-loose:  1.8;
+}
+
+/* ─── SEMANTIC TYPE STYLES (apply directly to elements) ───────────────────── */
+
+/* Recovery number — the one hero element */
+.text-recovery {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-recovery);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  color: var(--halo);
+}
+
+/* Display / H1 */
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-display);
+  letter-spacing: var(--tracking-h1);
+  line-height: var(--leading-tight);
+  color: var(--smoke);
+}
+
+/* H2 */
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  line-height: var(--leading-tight);
+  color: var(--smoke);
+}
+
+/* H3 */
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-h3);
+  line-height: var(--leading-tight);
+  color: var(--smoke);
+}
+
+/* Body prose */
+p, .body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--smoke);
+}
+
+/* Small / secondary */
+.small {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: var(--text-small);
+  line-height: var(--leading-normal);
+  color: var(--ash);
+}
+
+/* Caption */
+.caption {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: var(--text-caption);
+  line-height: var(--leading-normal);
+  color: var(--ash);
+}
+
+/* Label — JetBrains Mono, all caps, spaced */
+.label {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-mono);
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--ember);
+}
+
+/* Data number — JetBrains Mono */
+.number {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--smoke);
+}
+
+/* Pull quote — Fraunces light, Moonlight color */
+.pullquote {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-h2);
+  line-height: var(--leading-normal);
+  color: var(--moonlight);
+  font-style: italic;
+}
+
+/* ─── SPACING TOKENS ───────────────────────────────────────────────────────── */
+:root {
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+}
+
+/* ─── BORDER RADIUS ────────────────────────────────────────────────────────── */
+:root {
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   6px;
+  /* No pill/capsule radii — never used in Nightform */
+}
+
+/* ─── TRANSITIONS ──────────────────────────────────────────────────────────── */
+:root {
+  --ease-out:    cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  --duration-fast:   200ms;
+  --duration-normal: 300ms;
+  --duration-slow:   600ms; /* Recovery number breathe-in */
+}
+
+/* ─── BASE RESETS (include when using this system) ────────────────────────── */
+.nightform-base {
+  background-color: var(--midnight);
+  color: var(--smoke);
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hairline border utility */
+.border-hairline {
+  border: 0.5px solid var(--hairline);
+}
+
+/* Interactive states */
+.interactive {
+  transition: opacity var(--duration-fast) var(--ease-out);
+  cursor: pointer;
+}
+.interactive:hover  { opacity: 0.75; }
+.interactive:active { opacity: 0.55; }

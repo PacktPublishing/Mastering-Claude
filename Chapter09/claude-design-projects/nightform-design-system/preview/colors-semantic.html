@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 24px;
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    min-height: 160px;
+  }
+  .semantic {
+    flex: 1;
+    background: #141824;
+    border: 0.5px solid rgba(228,224,216,0.10);
+    border-radius: 4px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dot-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sem-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: rgba(228,224,216,0.55);
+  }
+  .sem-range {
+    font-size: 10px;
+    color: rgba(228,224,216,0.30);
+    margin-left: auto;
+  }
+  .big-num {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .sub {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: rgba(228,224,216,0.35);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="semantic">
+    <div class="dot-row">
+      <div class="dot" style="background:#3D90BE;"></div>
+      <div class="sem-label">Recovered</div>
+      <div class="sem-range">70–100</div>
+    </div>
+    <div class="big-num" style="color:#3D90BE;">84</div>
+    <div class="sub">#3D90BE</div>
+  </div>
+  <div class="semantic">
+    <div class="dot-row">
+      <div class="dot" style="background:#C4870A;"></div>
+      <div class="sem-label">Caution</div>
+      <div class="sem-range">40–69</div>
+    </div>
+    <div class="big-num" style="color:#C4870A;">57</div>
+    <div class="sub">#C4870A</div>
+  </div>
+  <div class="semantic">
+    <div class="dot-row">
+      <div class="dot" style="background:#C03535;"></div>
+      <div class="sem-label">Strain</div>
+      <div class="sem-range">0–39</div>
+    </div>
+    <div class="big-num" style="color:#C03535;">31</div>
+    <div class="sub">#C03535</div>
+  </div>
+</body>
+</html>

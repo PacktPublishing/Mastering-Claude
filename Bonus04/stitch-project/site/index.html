@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptVault — Prompt Library Manager</title>
+  <meta name="description" content="A premium prompt library manager. Organize, browse, and craft powerful AI prompts — all in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">PromptVault</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="home" id="nav-home">
+          <span class="nav-icon">⌂</span> Home
+        </a>
+        <a href="#" class="nav-item" data-page="browse" id="nav-browse">
+          <span class="nav-icon">⊞</span> Browse Library
+        </a>
+        <a href="#" class="nav-item" data-page="categories" id="nav-categories">
+          <span class="nav-icon">◈</span> Categories
+        </a>
+        <a href="#" class="nav-item" data-page="tips" id="nav-tips">
+          <span class="nav-icon">✦</span> Tips & Guide
+        </a>
+        <a href="#" class="nav-item" data-page="create" id="nav-create">
+          <span class="nav-icon">＋</span> Create Prompt
+        </a>
+      </nav>
+
+      <div class="sidebar-categories">
+        <p class="sidebar-section-label">Quick Access</p>
+        <a href="#" class="sidebar-cat" data-filter="Writing">
+          <span class="cat-dot" style="background:#818cf8"></span> Writing
+          <span class="cat-count">38</span>
+        </a>
+        <a href="#" class="sidebar-cat" data-filter="Coding">
+          <span class="cat-dot" style="background:#34d399"></span> Coding
+          <span class="cat-count">27</span>
+        </a>
+        <a href="#" class="sidebar-cat" data-filter="Marketing">
+          <span class="cat-dot" style="background:#f472b6"></span> Marketing
+          <span class="cat-count">21</span>
+        </a>
+        <a href="#" class="sidebar-cat" data-filter="Research">
+          <span class="cat-dot" style="background:#60a5fa"></span> Research
+          <span class="cat-count">18</span>
+        </a>
+        <a href="#" class="sidebar-cat" data-filter="Creative">
+          <span class="cat-dot" style="background:#fb923c"></span> Creative
+          <span class="cat-count">15</span>
+        </a>
+        <a href="#" class="sidebar-cat" data-filter="Productivity">
+          <span class="cat-dot" style="background:#a78bfa"></span> Productivity
+          <span class="cat-count">12</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <div class="main-wrapper">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="global-search" class="search-input" placeholder="Search prompts…" autocomplete="off" />
+          <kbd class="search-kbd">⌘K</kbd>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" title="Notifications" aria-label="Notifications">🔔</button>
+          <div class="avatar" title="Profile">KW</div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTAINER -->
+      <main class="page-container">
+
+        <!-- ════ PAGE: HOME ════ -->
+        <section class="page active" id="page-home">
+          <div class="hero-row">
+            <div class="hero-greeting">
+              <h1>Good morning, Alex ✦</h1>
+              <p>You have <strong>142 prompts</strong> across <strong>12 categories</strong></p>
+            </div>
+            <div class="stat-cards">
+              <div class="stat-card">
+                <span class="stat-num">142</span>
+                <span class="stat-label">Total Prompts</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num">12</span>
+                <span class="stat-label">Categories</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num">1.2k</span>
+                <span class="stat-label">Total Copies</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-title">Browse by Category</h2>
+          <div class="category-row" id="category-row">
+            <div class="cat-card" data-filter="Writing" tabindex="0">
+              <span class="cat-card-icon">✍️</span>
+              <span class="cat-card-name">Writing</span>
+              <span class="cat-card-count">38 prompts</span>
+            </div>
+            <div class="cat-card" data-filter="Coding" tabindex="0">
+              <span class="cat-card-icon">💻</span>
+              <span class="cat-card-name">Coding</span>
+              <span class="cat-card-count">27 prompts</span>
+            </div>
+            <div class="cat-card" data-filter="Marketing" tabindex="0">
+              <span class="cat-card-icon">📣</span>
+              <span class="cat-card-name">Marketing</span>
+              <span class="cat-card-count">21 prompts</span>
+            </div>
+            <div class="cat-card" data-filter="Research" tabindex="0">
+              <span class="cat-card-icon">🔍</span>
+              <span class="cat-card-name">Research</span>
+              <span class="cat-card-count">18 prompts</span>
+            </div>
+            <div class="cat-card" data-filter="Creative" tabindex="0">
+              <span class="cat-card-icon">🎨</span>
+              <span class="cat-card-name">Creative</span>
+              <span class="cat-card-count">15 prompts</span>
+            </div>
+            <div class="cat-card" data-filter="Productivity" tabindex="0">
+              <span class="cat-card-icon">⚡</span>
+              <span class="cat-card-name">Productivity</span>
+              <span class="cat-card-count">12 prompts</span>
+            </div>
+          </div>
+
+          <div class="featured-card">
+            <div class="featured-badge">⭐ Featured</div>
+            <h3 class="featured-title">The Perfect Blog Post Brief</h3>
+            <p class="featured-preview">You are a professional content strategist. Create a comprehensive blog post brief for [TOPIC] targeting [AUDIENCE]. Include: outline structure, key points, SEO keywords, recommended length…</p>
+            <div class="featured-tags">
+              <span class="tag">Writing</span><span class="tag">SEO</span><span class="tag">Content</span><span class="tag">Long-form</span>
+            </div>
+            <button class="btn-primary" onclick="copyText('You are a professional content strategist. Create a comprehensive blog post brief for [TOPIC] targeting [AUDIENCE]. Include: outline structure, key points, SEO keywords, recommended length, tone guidelines, and suggested internal links.')">Copy Prompt</button>
+          </div>
+
+          <div class="two-col-grid">
+            <div>
+              <h2 class="section-title">Recently Added</h2>
+              <div class="prompt-list" id="recent-list"></div>
+            </div>
+            <div>
+              <h2 class="section-title">Most Used</h2>
+              <div class="prompt-list" id="used-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════ PAGE: BROWSE ════ -->
+        <section class="page" id="page-browse">
+          <div class="browse-header">
+            <div>
+              <h1 class="page-title">Browse Library</h1>
+              <p class="page-sub" id="browse-count">142 prompts</p>
+            </div>
+            <button class="btn-primary" onclick="navigate('create')">+ New Prompt</button>
+          </div>
+
+          <div class="browse-layout">
+            <!-- Filter sidebar -->
+            <aside class="filter-panel">
+              <p class="sidebar-section-label">Categories</p>
+              <div class="filter-tree" id="filter-tree">
+                <div class="filter-item active" data-filter="All">All Prompts <span class="cat-count">142</span></div>
+                <div class="filter-item" data-filter="Writing">✍️ Writing <span class="cat-count">38</span></div>
+                <div class="filter-item" data-filter="Coding">💻 Coding <span class="cat-count">27</span></div>
+                <div class="filter-item" data-filter="Marketing">📣 Marketing <span class="cat-count">21</span></div>
+                <div class="filter-item" data-filter="Research">🔍 Research <span class="cat-count">18</span></div>
+                <div class="filter-item" data-filter="Creative">🎨 Creative <span class="cat-count">15</span></div>
+                <div class="filter-item" data-filter="Productivity">⚡ Productivity <span class="cat-count">12</span></div>
+                <div class="filter-item" data-filter="Business">💼 Business <span class="cat-count">11</span></div>
+              </div>
+              <p class="sidebar-section-label" style="margin-top:1.5rem">Tags</p>
+              <div class="tag-chips" id="tag-chips">
+                <span class="tag tag-filter active" data-tag="all">All</span>
+                <span class="tag tag-filter" data-tag="GPT-4">GPT-4</span>
+                <span class="tag tag-filter" data-tag="Claude">Claude</span>
+                <span class="tag tag-filter" data-tag="Gemini">Gemini</span>
+                <span class="tag tag-filter" data-tag="SEO">SEO</span>
+                <span class="tag tag-filter" data-tag="Brainstorm">Brainstorm</span>
+              </div>
+            </aside>
+
+            <!-- Prompt grid -->
+            <div class="prompt-grid-wrap">
+              <div class="browse-controls">
+                <div class="filter-chips">
+                  <span class="chip active" data-sort="all">All</span>
+                  <span class="chip" data-sort="favorites">⭐ Favorites</span>
+                  <span class="chip" data-sort="recent">Recent</span>
+                  <span class="chip" data-sort="mine">My Prompts</span>
+                </div>
+                <select class="sort-select" id="sort-select">
+                  <option value="recent">Sort: Most Recent</option>
+                  <option value="popular">Sort: Most Popular</option>
+                  <option value="alpha">Sort: A–Z</option>
+                </select>
+              </div>
+              <div class="prompt-grid" id="prompt-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════ PAGE: PROMPT DETAIL ════ -->
+        <section class="page" id="page-detail">
+          <div class="breadcrumb" id="detail-breadcrumb">Browse Library / Writing / Blog Post Brief</div>
+          <div class="detail-layout">
+            <div class="detail-main">
+              <div class="detail-header">
+                <h1 id="detail-title">The Perfect Blog Post Brief</h1>
+                <div class="detail-meta">
+                  <span id="detail-category-badge" class="cat-badge cat-writing">Writing</span>
+                  <span class="star-rating">★ 4.8</span>
+                  <span class="copy-count">1.2k copies</span>
+                </div>
+                <div class="detail-tags" id="detail-tags"></div>
+              </div>
+
+              <div class="prompt-block-card">
+                <div class="prompt-block-toolbar">
+                  <span class="prompt-block-label">Prompt Text</span>
+                  <button class="btn-copy-small" id="detail-copy-btn" onclick="copyDetailPrompt()">⎘ Copy</button>
+                </div>
+                <pre class="prompt-text" id="detail-prompt-text"></pre>
+              </div>
+
+              <div class="detail-actions">
+                <button class="btn-primary" onclick="copyDetailPrompt()">⎘ Copy Prompt</button>
+                <button class="btn-secondary" id="detail-fav-btn" onclick="toggleFavorite()">♡ Favorite</button>
+                <button class="btn-secondary" onclick="sharePrompt()">↗ Share</button>
+              </div>
+
+              <details class="usage-notes">
+                <summary>Usage Notes ▸</summary>
+                <p id="detail-notes"></p>
+              </details>
+            </div>
+
+            <aside class="detail-sidebar">
+              <div class="info-card">
+                <p class="info-card-title">Prompt Info</p>
+                <div class="info-row"><span>Category</span><span id="info-category">Writing</span></div>
+                <div class="info-row"><span>Created by</span><span>You</span></div>
+                <div class="info-row"><span>Date</span><span id="info-date">May 12, 2026</span></div>
+                <div class="info-row"><span>Times Used</span><span id="info-uses">47</span></div>
+              </div>
+
+              <div class="info-card">
+                <p class="info-card-title">Variables</p>
+                <div id="variables-list"></div>
+              </div>
+
+              <div class="info-card">
+                <p class="info-card-title">Related Prompts</p>
+                <div id="related-list"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ════ PAGE: TIPS ════ -->
+        <section class="page" id="page-tips">
+          <div class="tips-hero">
+            <h1>Prompt Engineering Guide</h1>
+            <p>Master the art of crafting powerful prompts — from vague to precise.</p>
+            <div class="tips-stats">
+              <span>📖 10 core principles</span>
+              <span>🎯 50k+ engineers trust these tips</span>
+            </div>
+          </div>
+
+          <h2 class="section-title">Core Principles</h2>
+          <div class="principles-grid">
+            <div class="principle-card">
+              <span class="principle-icon">🎯</span>
+              <h3>Be Specific</h3>
+              <p>Vague prompts produce vague results. Define exactly what you need: format, length, tone, audience.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-icon">📋</span>
+              <h3>Provide Context</h3>
+              <p>Give the model background about your situation, constraints, and purpose. The more relevant context, the better.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-icon">🎭</span>
+              <h3>Set the Tone</h3>
+              <p>Specify persona, voice and style. "You are a senior engineer reviewing code" vs "Explain this to a 5-year-old".</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-icon">💡</span>
+              <h3>Use Examples</h3>
+              <p>Few-shot examples dramatically improve output quality. Show the model the pattern you expect.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-icon">🔄</span>
+              <h3>Iterate & Refine</h3>
+              <p>Treat prompts like code — test, observe, and refine. Small tweaks can produce dramatically better output.</p>
+            </div>
+            <div class="principle-card">
+              <span class="principle-icon">📐</span>
+              <h3>Define Output Format</h3>
+              <p>Specify exactly how you want the response: JSON, bullet points, table, numbered list, markdown.</p>
+            </div>
+          </div>
+
+          <h2 class="section-title">Anatomy of a Great Prompt</h2>
+          <div class="anatomy-card">
+            <div class="anatomy-section anatomy-role">
+              <span class="anatomy-label">Role / Persona</span>
+              <p>"You are a senior UX designer with 10 years of experience…"</p>
+            </div>
+            <div class="anatomy-section anatomy-task">
+              <span class="anatomy-label">Task Description</span>
+              <p>"Review this design mockup and provide detailed feedback…"</p>
+            </div>
+            <div class="anatomy-section anatomy-context">
+              <span class="anatomy-label">Context</span>
+              <p>"The app targets mobile users aged 25-40 in the fitness space…"</p>
+            </div>
+            <div class="anatomy-section anatomy-constraints">
+              <span class="anatomy-label">Constraints</span>
+              <p>"Focus only on usability issues. Ignore visual styling. Keep it under 300 words."</p>
+            </div>
+            <div class="anatomy-section anatomy-format">
+              <span class="anatomy-label">Output Format</span>
+              <p>"Respond in a numbered list with: Issue, Impact, and Suggested Fix."</p>
+            </div>
+          </div>
+
+          <h2 class="section-title">Do's & Don'ts</h2>
+          <div class="dos-donts">
+            <div class="dos-card">
+              <h3>✅ Do's</h3>
+              <ul>
+                <li>Specify the exact output format you want</li>
+                <li>Include relevant background context</li>
+                <li>Use concrete examples to illustrate</li>
+                <li>Break complex tasks into clear steps</li>
+                <li>Define your audience and tone</li>
+              </ul>
+            </div>
+            <div class="donts-card">
+              <h3>❌ Don'ts</h3>
+              <ul>
+                <li>Don't use vague words like "good", "nice", "better"</li>
+                <li>Don't pack too many unrelated tasks into one prompt</li>
+                <li>Don't assume the model knows your specific context</li>
+                <li>Don't give up after one try — iterate!</li>
+                <li>Don't forget to test with different inputs</li>
+              </ul>
+            </div>
+          </div>
+
+          <h2 class="section-title">Prompt Pattern Cheatsheet</h2>
+          <div class="cheatsheet-card">
+            <table class="cheatsheet-table">
+              <thead>
+                <tr><th>Pattern</th><th>When to use</th><th>Example snippet</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Role Prompting</strong></td>
+                  <td>Need expert-level perspective</td>
+                  <td><code>You are a [ROLE] with expertise in [DOMAIN]…</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Chain of Thought</strong></td>
+                  <td>Complex reasoning tasks</td>
+                  <td><code>Think step by step. First… then… finally…</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Few-Shot</strong></td>
+                  <td>Consistent format needed</td>
+                  <td><code>Example 1: [INPUT] → [OUTPUT]\nExample 2: [INPUT] → [OUTPUT]\nNow do: [INPUT]</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Zero-Shot</strong></td>
+                  <td>Direct task with clear instructions</td>
+                  <td><code>Classify the sentiment of: "[TEXT]"\nRespond with: Positive / Negative / Neutral</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Constraint Prompting</strong></td>
+                  <td>Focused, bounded output</td>
+                  <td><code>Write a summary. Rules: max 3 sentences. No bullet points. Plain English only.</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ════ PAGE: CREATE ════ -->
+        <section class="page" id="page-create">
+          <div class="create-header">
+            <h1 class="page-title">Create New Prompt</h1>
+            <p class="page-sub">Build a reusable, shareable prompt</p>
+          </div>
+
+          <div class="create-layout">
+            <!-- Editor -->
+            <div class="create-editor">
+              <div class="form-group">
+                <label for="prompt-title-input">Prompt Title</label>
+                <input type="text" id="prompt-title-input" class="form-input" placeholder="e.g. Perfect Blog Post Brief" oninput="updatePreview()" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="category-select">Category</label>
+                  <select class="form-input" id="category-select" onchange="updatePreview()">
+                    <option value="">Select category…</option>
+                    <option value="Writing">✍️ Writing</option>
+                    <option value="Coding">💻 Coding</option>
+                    <option value="Marketing">📣 Marketing</option>
+                    <option value="Research">🔍 Research</option>
+                    <option value="Creative">🎨 Creative</option>
+                    <option value="Productivity">⚡ Productivity</option>
+                    <option value="Business">💼 Business</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Tags</label>
+                  <div class="tag-input-wrap">
+                    <div class="current-tags" id="current-tags"></div>
+                    <input type="text" class="form-input tag-input" id="tag-input" placeholder="Add tag + Enter" onkeydown="addTag(event)" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="prompt-body">Prompt Text</label>
+                <div class="prompt-editor-toolbar">
+                  <button class="toolbar-btn" onclick="insertVariable()" title="Insert variable">[ ] Variable</button>
+                  <button class="toolbar-btn" onclick="insertTemplate('role')" title="Role template">🎭 Role</button>
+                  <button class="toolbar-btn" onclick="insertTemplate('cot')" title="Chain of thought">🔗 CoT</button>
+                  <span class="char-count" id="char-count">0 / 2000</span>
+                </div>
+                <textarea class="prompt-textarea" id="prompt-body" placeholder="Write your prompt here. Use [VARIABLE_NAME] for dynamic parts…" oninput="updatePreview(); updateCharCount()" maxlength="2000"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="usage-notes-input">Usage Notes <span class="optional">(optional)</span></label>
+                <textarea class="form-input" id="usage-notes-input" rows="3" placeholder="Tips for using this prompt effectively…"></textarea>
+              </div>
+
+              <div class="form-group visibility-row">
+                <label>Visibility</label>
+                <div class="toggle-group">
+                  <button class="toggle-btn active" id="vis-private" onclick="setVisibility('private')">🔒 Private</button>
+                  <button class="toggle-btn" id="vis-public" onclick="setVisibility('public')">🌐 Public</button>
+                </div>
+              </div>
+
+              <div class="create-actions">
+                <button class="btn-secondary" onclick="saveDraft()">Save Draft</button>
+                <button class="btn-primary" onclick="publishPrompt()">✦ Publish Prompt</button>
+              </div>
+            </div>
+
+            <!-- Live Preview -->
+            <div class="create-preview">
+              <div class="preview-header">
+                <span>Live Preview</span>
+                <div class="preview-toggle">
+                  <button class="toggle-btn active" id="prev-desktop">Desktop</button>
+                  <button class="toggle-btn" id="prev-mobile">Mobile</button>
+                </div>
+              </div>
+
+              <div class="preview-card" id="preview-card">
+                <div class="preview-card-header">
+                  <span class="preview-cat-badge" id="preview-cat">Category</span>
+                  <span class="preview-actions">♡ ⎘</span>
+                </div>
+                <h4 class="preview-title" id="preview-title">Your prompt title…</h4>
+                <pre class="preview-text" id="preview-text">Your prompt will appear here…</pre>
+                <div class="preview-tags" id="preview-tags"></div>
+              </div>
+
+              <div class="variable-tester" id="variable-tester">
+                <p class="info-card-title">Variable Tester</p>
+                <p class="tester-hint" id="tester-hint">Add [VARIABLE] placeholders in your prompt to test them here.</p>
+                <div id="tester-fields"></div>
+                <div class="rendered-preview" id="rendered-preview"></div>
+              </div>
+
+              <div class="tip-callout">
+                <span>💡</span>
+                <div>
+                  <strong>Pro tip:</strong> Use descriptive variable names like <code>[TARGET_AUDIENCE]</code> instead of <code>[X]</code> — it makes prompts much easier to reuse.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

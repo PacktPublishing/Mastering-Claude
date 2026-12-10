@@ -1,0 +1,10 @@
+{
+  "name": "communication",
+  "version": "0.1.0",
+  "description": "Manages communication across email and Slack — inbox prioritization and announcement drafting.",
+  "author": {
+    "name": "[Your Name] / [Your Brand]"
+  },
+  "keywords": ["email", "gmail", "slack", "communication", "inbox", "announcements"],
+  "mcpServers": "./.mcp.json"
+}

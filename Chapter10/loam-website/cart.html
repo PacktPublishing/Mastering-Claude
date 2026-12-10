@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart — loam</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='5' fill='%23D4A437'/></svg>" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div data-partial="nav"></div>
+
+  <main>
+    <section style="padding-top: 48px; padding-bottom: 96px;">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">loam</a><span class="sep">/</span><span>Cart</span>
+        </div>
+
+        <div style="display:flex; align-items:baseline; gap:24px; margin-bottom: 48px;">
+          <h1 style="font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 500;">Cart</h1>
+          <span class="caption" style="color:var(--ash);">Two items · sealed within the week</span>
+        </div>
+
+        <div class="cart-page">
+          <!-- lines -->
+          <div>
+            <div class="cart-line">
+              <div class="plate">
+                <div class="placeholder-stripes"></div>
+                <div class="tea-illustration"><svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="22" fill="none" stroke="#1F9D5A" stroke-width="0.8"/><circle cx="50" cy="55" r="14" fill="#7AA85E" opacity="0.85"/></svg></div>
+              </div>
+              <div>
+                <div class="name">Gyokuro</div>
+                <div class="sub">Uji, Japan · 60g tin · Sealed May 9</div>
+                <div style="margin-top:12px;"><a href="#" class="text-link" style="font-size:11px;">Remove</a></div>
+              </div>
+              <div class="right">
+                <div class="price">$84</div>
+                <div class="qty-row">
+                  <button>−</button> <span>1</span> <button>+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cart-line">
+              <div class="plate">
+                <div class="placeholder-stripes"></div>
+                <div class="tea-illustration"><svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="22" fill="none" stroke="#1F9D5A" stroke-width="0.8"/><circle cx="50" cy="55" r="14" fill="#D4A437" opacity="0.85"/></svg></div>
+              </div>
+              <div>
+                <div class="name">High-mountain oolong</div>
+                <div class="sub">Alishan, Taiwan · 50g tin · Sealed May 6</div>
+                <div style="margin-top:12px;"><a href="#" class="text-link" style="font-size:11px;">Remove</a></div>
+              </div>
+              <div class="right">
+                <div class="price">$32</div>
+                <div class="qty-row">
+                  <button>−</button> <span>1</span> <button>+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- recommended add -->
+            <div style="margin-top: 48px;">
+              <span class="eyebrow">You might add</span>
+              <div style="margin-top: 16px; display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding: 20px; border: 0.5px solid var(--hairline); border-radius: 12px;">
+                <div class="plate" style="aspect-ratio: 1/1; background: var(--mist); border-radius: 8px; position: relative; overflow: hidden;">
+                  <div class="placeholder-stripes"></div>
+                  <div class="tea-illustration"><svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="22" fill="none" stroke="#1F9D5A" stroke-width="0.8"/><circle cx="50" cy="55" r="14" fill="#92B26B" opacity="0.85"/></svg></div>
+                </div>
+                <div>
+                  <div style="font-size: 17px; font-weight: 500; color: var(--ink); letter-spacing: -0.01em;">Hojicha, late roast</div>
+                  <div class="sub" style="font-size: 12px; color: var(--ash); margin-top: 4px;">Kyoto · 60g tin · Toasted rice, brown sugar.</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:16px;">
+                  <span style="font-weight: 500; color: var(--ink);">$18</span>
+                  <button class="btn btn-outline btn-sm">Add</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- notes / freebie -->
+            <div style="margin-top: 32px; padding: 20px 24px; background: var(--mist); border-radius: 12px; display: flex; align-items: flex-start; gap: 16px;">
+              <div style="width: 8px; height: 8px; border-radius: 999px; background: var(--gold); margin-top: 8px; flex-shrink: 0;"></div>
+              <div>
+                <div style="font-size: 14px; font-weight: 500; color: var(--ink);">Free Spring 2026 brewing card.</div>
+                <div style="font-size: 13px; color: var(--graphite); margin-top: 4px;">Added to every order over $50. Brewing parameters for each tea in your cart, on letterpress card stock.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- summary -->
+          <aside class="cart-summary">
+            <h3>Summary</h3>
+
+            <div style="margin-top: 20px;">
+              <div class="row"><span>Subtotal</span><span>$116</span></div>
+              <div class="row"><span>Shipping <span style="color: var(--ash); font-size: 11px;">· Japan post EMS</span></span><span>$14</span></div>
+              <div class="row"><span>Estimated tax</span><span>$0</span></div>
+              <div class="row total"><span>Total</span><span>$130 <span style="font-size: 11px; color: var(--ash); font-weight: 400; letter-spacing: 0.04em;">USD</span></span></div>
+            </div>
+
+            <button class="btn btn-ink" style="width: 100%; margin-top: 24px; height: 48px;">Checkout →</button>
+
+            <div style="margin-top: 24px; padding-top: 20px; border-top: 0.5px solid var(--hairline);">
+              <div class="caption" style="color: var(--ash);">Ship date</div>
+              <div style="font-size: 15px; font-weight: 500; color: var(--ink); margin-top: 4px;">Mon, May 25 · from Tokyo</div>
+              <div style="font-size: 12px; color: var(--ash); margin-top: 4px;">Worldwide delivery 5–9 days. Tracked.</div>
+            </div>
+
+            <div style="margin-top: 24px; padding: 16px; background: var(--paper); border-radius: 8px; border: 0.5px solid var(--hairline); display: flex; gap: 12px; align-items: center;">
+              <input class="input" placeholder="Discount code" style="height:36px;font-size:13px;border:none;padding:0 8px;">
+              <button class="btn btn-outline btn-sm">Apply</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- support -->
+    <section class="section section-mist">
+      <div class="container">
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+          <div>
+            <div class="caption" style="color:var(--jade);">Shipping</div>
+            <h3 class="headline" style="margin-top: 12px;">Sealed within the week.</h3>
+            <p class="body-s" style="margin-top: 8px; color: var(--graphite);">Every order ships from our Tokyo studio within 48 hours. Express worldwide. EMS-tracked. No drop-ship middleman.</p>
+          </div>
+          <div>
+            <div class="caption" style="color:var(--jade);">Returns</div>
+            <h3 class="headline" style="margin-top: 12px;">Try it, return it.</h3>
+            <p class="body-s" style="margin-top: 8px; color: var(--graphite);">If you don't like a tea, send it back within 30 days for a full refund — opened or not. We'll cover the shipping.</p>
+          </div>
+          <div>
+            <div class="caption" style="color:var(--jade);">Questions</div>
+            <h3 class="headline" style="margin-top: 12px;">A real person, every time.</h3>
+            <p class="body-s" style="margin-top: 8px; color: var(--graphite);">Email us at hello@loam.co — usually answered within four hours. We're in Tokyo. No bots, no auto-replies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-partial="footer"></div>
+  <script src="partials.js"></script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrewBot – Home Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: radial-gradient(ellipse at 30% 20%, #2E1408 0%, #110804 60%);
+      display: flex; align-items: center; justify-content: center; min-height: 100vh;
+    }
+    ::-webkit-scrollbar { display: none; }
+    * { -webkit-tap-highlight-color: transparent; }
+    button { font-family: 'Manrope', sans-serif; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+// ─── Tweak defaults ──────────────────────────────────────────────
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "userName": "Alex",
+  "greeting": "Good morning",
+  "accentColor": "#C4622D",
+  "showFeatured": true,
+  "showDelivery": true,
+  "subscriptionFreq": "Weekly",
+  "coffeeStrength": "Mild"
+}/*EDITMODE-END*/;
+
+// ─── Design tokens ───────────────────────────────────────────────
+const T = {
+  cream:   '#FBF7F2', surface: '#FFFCF8',
+  primary: '#1E1209', brown:   '#5C3A1E',
+  muted:   '#9A7B62', border:  '#EDE5D8',
+  chip:    '#F0E8DC', accentLt:'#FDF2EB',
+  green:   '#2B6B3E', greenBg: '#EAF5EE',
+};
+
+// ─── Category image color schemes ───────────────────────────────
+const CAT_IMG = {
+  'Espresso':  { c1:'#2A1005', c2:'#7A3018', angle:38,  label:'espresso shot' },
+  'Cold Brew': { c1:'#0C1828', c2:'#1A3550', angle:120, label:'cold brew bottle' },
+  'Decaf':     { c1:'#5A4030', c2:'#8A6A58', angle:55,  label:'coffee cup' },
+  'Specialty': { c1:'#4E2C08', c2:'#906028', angle:22,  label:'specialty beans' },
+  'Pour Over': { c1:'#3E2208', c2:'#7A4820', angle:145, label:'pour over dripper' },
+};
+
+// ─── Product catalog ─────────────────────────────────────────────
+const CATALOG = {
+  'Espresso': [
+    { id:'e1', name:'Ristretto Blend',    origin:'Italy/Brazil',      roast:'Dark',        price:'$19', tags:['Dark','Chocolatey'],    rating:4.7 },
+    { id:'e2', name:'Roma Classico',      origin:'Colombia/Ethiopia',  roast:'Medium-Dark', price:'$17', tags:['Caramel','Nutty'],      rating:4.6 },
+    { id:'e3', name:'Lungo Supreme',      origin:'Guatemala',          roast:'Medium',      price:'$18', tags:['Smooth','Bright'],      rating:4.5 },
+    { id:'e4', name:'Black Diamond',      origin:'Sumatra',            roast:'Extra Dark',  price:'$22', tags:['Earthy','Bold'],        rating:4.8 },
+  ],
+  'Cold Brew': [
+    { id:'c1', name:'Midnight Concentrate', origin:'Brazil',           roast:'Dark',        price:'$24', tags:['Bold','Concentrate'],   rating:4.9 },
+    { id:'c2', name:'Vanilla Cold Brew',    origin:'Colombia',         roast:'Medium',      price:'$26', tags:['Vanilla','Sweet'],      rating:4.7 },
+    { id:'c3', name:'Nitro Draft',          origin:'Ethiopia',         roast:'Light-Med',   price:'$28', tags:['Nitro','Creamy'],       rating:4.8 },
+    { id:'c4', name:'Mocha Cold Brew',      origin:'Peru',             roast:'Dark',        price:'$25', tags:['Chocolate','Rich'],     rating:4.6 },
+  ],
+  'Decaf': [
+    { id:'d1', name:'Swiss Water Decaf',  origin:'Mexico',             roast:'Medium',      price:'$16', tags:['Mellow','Smooth'],      rating:4.4 },
+    { id:'d2', name:'Decaf Sunrise',      origin:'Honduras',           roast:'Light',       price:'$15', tags:['Fruity','Gentle'],      rating:4.3 },
+    { id:'d3', name:'Evening Blend',      origin:'Colombia',           roast:'Med-Dark',    price:'$17', tags:['Cozy','Nutty'],         rating:4.5 },
+  ],
+  'Specialty': [
+    { id:'s1', name:'Ethiopian Yirgacheffe', origin:'Ethiopia',        roast:'Light',       price:'$18', tags:['Floral','Citrus'],      rating:4.8 },
+    { id:'s2', name:'Panama Geisha',         origin:'Panama',          roast:'Light',       price:'$38', tags:['Jasmine','Rare'],       rating:4.9 },
+    { id:'s3', name:'Jamaica Blue',          origin:'Jamaica',         roast:'Medium',      price:'$45', tags:['Premium','Smooth'],     rating:5.0 },
+    { id:'s4', name:'Yemen Mocha',           origin:'Yemen',           roast:'Light-Med',   price:'$32', tags:['Fruity','Ancient'],     rating:4.7 },
+  ],
+  'Pour Over': [
+    { id:'p1', name:'Kenya AA Peaberry',   origin:'Kenya',             roast:'Light',       price:'$20', tags:['Bright','Juicy'],       rating:4.7 },
+    { id:'p2', name:'Costa Rica Tarrazu',  origin:'Costa Rica',        roast:'Medium',      price:'$19', tags:['Clean','Balanced'],     rating:4.6 },
+    { id:'p3', name:'Guatemala Antigua',   origin:'Guatemala',         roast:'Med-Dark',    price:'$17', tags:['Cocoa','Spicy'],        rating:4.5 },
+    { id:'p4', name:'Burundi Kayanza',     origin:'Burundi',           roast:'Light',       price:'$21', tags:['Stone Fruit','Honey'],  rating:4.8 },
+  ],
+};
+
+const CATS = Object.keys(CATALOG);
+
+// ─── Notifications ───────────────────────────────────────────────
+const NOTIFS = [
+  { id:1, emoji:'📦', title:'Order On Its Way!',    body:'Your May subscription box ships tomorrow.',   time:'2m ago',    unread:true  },
+  { id:2, emoji:'✨', title:'New Arrival',           body:'Panama Geisha just restocked — limited!',    time:'1h ago',    unread:true  },
+  { id:3, emoji:'🤖', title:'BrewBot Recommends',   body:'Try Kenya AA Peaberry based on your taste.', time:'3h ago',    unread:false },
+  { id:4, emoji:'🎁', title:'Reward Unlocked!',     body:'50 BrewPoints ready to redeem in your box.', time:'Yesterday', unread:false },
+];
+
+// ─── Past orders ─────────────────────────────────────────────────
+const ORDERS = [
+  { id:'ORD-0521', date:'May 15, 2026',  items:['Yirgacheffe 250g','Cold Brew 500ml'], total:'$44' },
+  { id:'ORD-0507', date:'May 1, 2026',   items:['Roma Classico 250g','Lungo Supreme 250g','Decaf Sunrise 250g'], total:'$52' },
+  { id:'ORD-0422', date:'Apr 15, 2026',  items:['Black Diamond 250g','Vanilla Cold Brew 500ml'], total:'$48' },
+  { id:'ORD-0408', date:'Apr 1, 2026',   items:['Panama Geisha 100g','Kenya AA 250g'], total:'$58' },
+];
+
+// ─── Icons ───────────────────────────────────────────────────────
+function IcoHome({ on, c }) {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1v-9.5z" stroke={c} strokeWidth="1.8" fill={on ? c+'28' : 'none'} strokeLinejoin="round"/>
+    <path d="M9 21v-8h6v8" stroke={c} strokeWidth="1.8" strokeLinejoin="round"/>
+  </svg>;
+}
+function IcoShop({ on, c }) {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke={c} strokeWidth="1.8" strokeLinejoin="round" fill={on ? c+'28' : 'none'}/>
+    <line x1="3" y1="6" x2="21" y2="6" stroke={c} strokeWidth="1.8"/>
+    <path d="M16 10a4 4 0 01-8 0" stroke={c} strokeWidth="1.8" strokeLinecap="round"/>
+  </svg>;
+}
+function IcoOrders({ on, c }) {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke={c} strokeWidth="1.8" fill={on ? c+'28' : 'none'} strokeLinejoin="round"/>
+    <rect x="9" y="3" width="6" height="4" rx="1" stroke={c} strokeWidth="1.8"/>
+    <path d="M9 12h6M9 16h4" stroke={c} strokeWidth="1.8" strokeLinecap="round"/>
+  </svg>;
+}
+function IcoProfile({ on, c }) {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="8" r="4" stroke={c} strokeWidth="1.8" fill={on ? c+'28' : 'none'}/>
+    <path d="M4 20c0-3.86 3.58-7 8-7s8 3.14 8 7" stroke={c} strokeWidth="1.8" strokeLinecap="round"/>
+  </svg>;
+}
+function IcoBell({ active, c }) {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke={c || T.primary} strokeWidth="1.8" strokeLinejoin="round" fill={active ? (c||T.primary)+'18' : 'none'}/>
+    <path d="M13.73 21a2 2 0 01-3.46 0" stroke={c || T.primary} strokeWidth="1.8" strokeLinecap="round"/>
+  </svg>;
+}
+function IcoStar({ color }) {
+  return <svg width="11" height="11" viewBox="0 0 12 12" fill={color || '#F5A623'}>
+    <path d="M6 1l1.27 3.9H11L8.37 6.9l.99 3.9L6 8.7 2.64 10.8l.99-3.9L1 4.9h3.73z"/>
+  </svg>;
+}
+function IcoCoffee() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <path d="M18 8h1a4 4 0 010 8h-1" stroke={T.brown} strokeWidth="1.8" strokeLinecap="round"/>
+    <path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" stroke={T.brown} strokeWidth="1.8"/>
+    <path d="M6 1v3M10 1v3M14 1v3" stroke={T.brown} strokeWidth="1.8" strokeLinecap="round"/>
+  </svg>;
+}
+function IcoSearch() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+    <circle cx="11" cy="11" r="8" stroke={T.muted} strokeWidth="1.8"/>
+    <path d="M21 21l-4.35-4.35" stroke={T.muted} strokeWidth="1.8" strokeLinecap="round"/>
+  </svg>;
+}
+function IcoChevron() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+    <path d="M9 18l6-6-6-6" stroke={T.muted} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>;
+}
+
+// ─── Hero image ───────────────────────────────────────────────────
+function CoffeeHero() {
+  return (
+    <svg width="100%" height="188" xmlns="http://www.w3.org/2000/svg" style={{display:'block'}}>
+      <defs>
+        <pattern id="hS" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <rect width="24" height="24" fill="#5A2D10"/><rect width="12" height="24" fill="#6E3A18"/>
+        </pattern>
+        <linearGradient id="hG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(30,18,9,0)"/><stop offset="85%" stopColor="rgba(30,18,9,0.44)"/>
+        </linearGradient>
+      </defs>
+      <rect width="100%" height="188" fill="url(#hS)"/>
+      <rect width="100%" height="188" fill="url(#hG)"/>
+      <text x="50%" y="44%" dominantBaseline="middle" textAnchor="middle" fontFamily="'Courier New',monospace" fontSize="10.5" fill="rgba(255,255,255,0.35)" letterSpacing="1.8">COFFEE PHOTOGRAPHY</text>
+      <text x="50%" y="60%" dominantBaseline="middle" textAnchor="middle" fontFamily="'Courier New',monospace" fontSize="9" fill="rgba(255,255,255,0.18)" letterSpacing="0.8">hero shot · warm overhead light</text>
+    </svg>
+  );
+}
+
+// ─── Product image – category-specific placeholder ────────────────
+function ProductImg({ cat, name, uid, height }) {
+  const s = CAT_IMG[cat] || CAT_IMG['Espresso'];
+  const sid = `s${uid}`, gid = `g${uid}`;
+  return (
+    <svg width="100%" height={height || 108} xmlns="http://www.w3.org/2000/svg" style={{display:'block'}}>
+      <defs>
+        <pattern id={sid} width="16" height="16" patternUnits="userSpaceOnUse" patternTransform={`rotate(${s.angle})`}>
+          <rect width="16" height="16" fill={s.c1}/><rect width="8" height="16" fill={s.c2}/>
+        </pattern>
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(0,0,0,0)"/><stop offset="100%" stopColor="rgba(0,0,0,0.3)"/>
+        </linearGradient>
+      </defs>
+      <rect width="100%" height={height || 108} fill={`url(#${sid})`}/>
+      <rect width="100%" height={height || 108} fill={`url(#${gid})`}/>
+      <text x="50%" y="40%" dominantBaseline="middle" textAnchor="middle" fontFamily="'Courier New',monospace" fontSize="8.5" fill="rgba(255,255,255,0.3)" letterSpacing="1.2">{cat.toUpperCase()}</text>
+      <text x="50%" y="62%" dominantBaseline="middle" textAnchor="middle" fontFamily="'Courier New',monospace" fontSize="7.5" fill="rgba(255,255,255,0.18)" letterSpacing="0.4">{name.toLowerCase().slice(0,22)}</text>
+    </svg>
+  );
+}
+
+// ─── Notification panel ──────────────────────────────────────────
+function NotificationPanel({ onClose, accent }) {
+  const [read, setRead] = useState({});
+  const unreadCount = NOTIFS.filter(n => n.unread && !read[n.id]).length;
+  return (
+    <>
+      <div onClick={onClose} style={{position:'absolute',inset:0,zIndex:150,background:'rgba(30,18,9,0.15)',backdropFilter:'blur(2px)',animation:'fadeIn 0.18s ease'}} />
+      <div style={{position:'absolute',top:72,left:14,right:14,zIndex:200,animation:'slideDown 0.2s ease'}}>
+        <div style={{background:T.surface,borderRadius:22,overflow:'hidden',boxShadow:'0 10px 50px rgba(30,18,9,0.26),0 0 0 1px rgba(30,18,9,0.05)'}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'15px 18px 12px'}}>
+            <div style={{display:'flex',alignItems:'center',gap:8}}>
+              <h4 style={{fontFamily:"'Lora',serif",fontSize:16,fontWeight:700,color:T.primary}}>Notifications</h4>
+              {unreadCount > 0 && <div style={{background:accent,borderRadius:100,padding:'1px 7px'}}><span style={{fontSize:10.5,fontWeight:800,color:'#fff'}}>{unreadCount}</span></div>}
+            </div>
+            <button onClick={onClose} style={{border:'none',background:T.chip,borderRadius:100,width:28,height:28,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',fontSize:12,color:T.muted,fontWeight:700}}>✕</button>
+          </div>
+          <div style={{height:1,background:T.border}} />
+          {NOTIFS.map((n, i) => (
+            <div key={n.id} onClick={() => setRead(r => ({...r,[n.id]:true}))} style={{display:'flex',gap:12,padding:'12px 18px',background:(n.unread&&!read[n.id]) ? T.accentLt : 'transparent',borderBottom:i<NOTIFS.length-1?`1px solid ${T.border}`:'none',cursor:'pointer'}}>
+              <div style={{width:38,height:38,borderRadius:11,flexShrink:0,background:T.chip,display:'flex',alignItems:'center',justifyContent:'center',fontSize:17}}>{n.emoji}</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{display:'flex',justifyContent:'space-between',gap:6,marginBottom:2}}>
+                  <p style={{fontSize:12.5,fontWeight:700,color:T.primary,lineHeight:1.2}}>{n.title}</p>
+                  <span style={{fontSize:9.5,color:T.muted,flexShrink:0,paddingTop:1}}>{n.time}</span>
+                </div>
+                <p style={{fontSize:11.5,lineHeight:1.5,color:T.muted}}>{n.body}</p>
+              </div>
+              {n.unread && !read[n.id] && <div style={{width:7,height:7,borderRadius:'50%',background:accent,flexShrink:0,marginTop:5}} />}
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ─── Category pills ───────────────────────────────────────────────
+function CatPills({ active, onChange, accent }) {
+  return (
+    <div style={{display:'flex',gap:9,overflowX:'auto',padding:'2px 22px 4px',scrollbarWidth:'none'}}>
+      {CATS.map(cat => {
+        const on = active === cat;
+        return (
+          <button key={cat} onClick={() => onChange(cat)} style={{
+            flexShrink:0,border:'none',borderRadius:100,
+            background: on ? accent : T.chip,
+            color: on ? '#fff' : T.brown,
+            padding:'9.5px 18px',fontSize:13,fontWeight:600,
+            cursor:'pointer',whiteSpace:'nowrap',
+            transition:'all 0.18s ease',
+            boxShadow: on ? `0 3px 12px ${accent}44` : 'none',
+          }}>{cat}</button>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─── Product card ────────────────────────────────────────────────
+function ProductCard({ product, cat, accent, uid }) {
+  const [added, setAdded] = useState(false);
+  function doAdd(e) { e.stopPropagation(); setAdded(true); setTimeout(() => setAdded(false), 1800); }
+  return (
+    <div style={{background:T.surface,borderRadius:16,overflow:'hidden',border:`1.5px solid ${T.border}`,boxShadow:'0 2px 10px rgba(60,25,8,0.06)'}}>
+      <ProductImg cat={cat} name={product.name} uid={uid} />
+      <div style={{padding:'10px 12px 13px'}}>
+        <p style={{fontSize:12.5,fontWeight:700,color:T.primary,lineHeight:1.3,marginBottom:2}}>{product.name}</p>
+        <p style={{fontSize:10.5,color:T.muted,marginBottom:6}}>{product.origin} · {product.roast}</p>
+        <div style={{display:'flex',gap:5,marginBottom:9}}>
+          {product.tags.slice(0,2).map(tag => (
+            <span key={tag} style={{fontSize:9.5,fontWeight:700,color:T.brown,background:T.accentLt,borderRadius:100,padding:'2.5px 7px'}}>{tag}</span>
+          ))}
+        </div>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+          <div>
+            <div style={{display:'flex',alignItems:'center',gap:3,marginBottom:2}}><IcoStar color={accent} /><span style={{fontSize:11,fontWeight:700,color:T.primary}}>{product.rating}</span></div>
+            <span style={{fontFamily:"'Lora',serif",fontSize:15,fontWeight:700,color:accent}}>{product.price}</span>
+          </div>
+          <button onClick={doAdd} style={{width:33,height:33,borderRadius:'50%',border:'none',background:added ? T.green : accent,color:'#fff',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',fontSize:added?14:20,fontWeight:700,transition:'background 0.2s ease'}}>
+            {added ? '✓' : '+'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Home Screen ──────────────────────────────────────────────────
+function HomeScreen({ userName, greeting, accent, showFeatured, showDelivery, onBellClick, notifOpen }) {
+  const [activeCat, setActiveCat] = useState('Specialty');
+  const [heroAdded, setHeroAdded] = useState(false);
+  const products = CATALOG[activeCat] || [];
+  const deliveryItems = [
+    { name:'Ethiopian Yirgacheffe', sub:'250g · Light Roast' },
+    { name:'Brazil Santos Blend',   sub:'250g · Medium Roast' },
+    { name:'Cold Brew Concentrate', sub:'500ml · Ready to dilute' },
+  ];
+  return (
+    <div style={{background:T.cream,paddingBottom:16,fontFamily:"'Manrope',sans-serif"}}>
+
+      {/* Greeting */}
+      <div style={{padding:'20px 22px 18px',display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:12}}>
+        <div>
+          <p style={{fontSize:12.5,fontWeight:600,color:T.muted,letterSpacing:0.5,marginBottom:5}}>{greeting} ☀️</p>
+          <h1 style={{fontFamily:"'Lora',serif",fontSize:26,fontWeight:700,color:T.primary,lineHeight:1.15,marginBottom:4}}>Hello, {userName}</h1>
+          <p style={{fontSize:12.5,color:T.muted,fontWeight:400}}>Your AI barista is ready to brew 🤖</p>
+        </div>
+        <div style={{position:'relative',flexShrink:0}}>
+          <button onClick={onBellClick} style={{
+            width:43,height:43,borderRadius:22,
+            border:`1.5px solid ${notifOpen ? accent : T.border}`,
+            background: notifOpen ? T.accentLt : T.surface,
+            cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',
+            boxShadow: notifOpen ? `0 2px 12px ${accent}30` : '0 2px 8px rgba(60,30,0,0.07)',
+            transition:'all 0.15s ease',
+          }}>
+            <IcoBell active={notifOpen} c={notifOpen ? accent : T.primary} />
+          </button>
+          <div style={{position:'absolute',top:7,right:7,width:9,height:9,borderRadius:'50%',background:accent,border:`2px solid ${T.surface}`}} />
+        </div>
+      </div>
+
+      {/* Featured Coffee */}
+      {showFeatured && (
+        <div style={{padding:'0 20px 26px'}}>
+          <div style={{borderRadius:22,overflow:'hidden',background:T.surface,boxShadow:'0 4px 28px rgba(60,25,8,0.13)'}}>
+            <div style={{position:'relative'}}>
+              <CoffeeHero />
+              <div style={{position:'absolute',top:14,left:14,background:accent,borderRadius:100,padding:'5px 13px',display:'flex',alignItems:'center',gap:6}}>
+                <div style={{width:6,height:6,borderRadius:'50%',background:'rgba(255,255,255,0.65)'}} />
+                <span style={{color:'#fff',fontSize:10,fontWeight:800,letterSpacing:0.9,textTransform:'uppercase'}}>Coffee of the Week</span>
+              </div>
+              <div style={{position:'absolute',top:14,right:14,background:'rgba(255,252,248,0.9)',backdropFilter:'blur(8px)',borderRadius:100,padding:'5px 11px',display:'flex',alignItems:'center',gap:4}}>
+                <IcoStar /><span style={{fontSize:12,fontWeight:700,color:T.primary}}>4.8</span>
+              </div>
+            </div>
+            <div style={{padding:'18px 20px 20px'}}>
+              <h2 style={{fontFamily:"'Lora',serif",fontSize:20,fontWeight:700,color:T.primary,marginBottom:7,lineHeight:1.2}}>Ethiopian Yirgacheffe</h2>
+              <p style={{fontSize:13,lineHeight:1.68,color:T.muted,marginBottom:14}}>Bright floral notes, honey sweetness, and a clean citrus finish. Single origin from the Gedeo highlands of southern Ethiopia.</p>
+              <div style={{display:'flex',gap:7,marginBottom:18}}>
+                {['Light Roast','Single Origin','Floral'].map(tag => (
+                  <span key={tag} style={{fontSize:10.5,fontWeight:700,color:T.brown,background:T.accentLt,borderRadius:100,padding:'3.5px 9px'}}>{tag}</span>
+                ))}
+              </div>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+                <div style={{display:'flex',alignItems:'baseline',gap:3}}>
+                  <span style={{fontFamily:"'Lora',serif",fontSize:25,fontWeight:700,color:T.primary}}>$18</span>
+                  <span style={{fontSize:12,color:T.muted}}>/250g</span>
+                </div>
+                <button onClick={() => { setHeroAdded(true); setTimeout(() => setHeroAdded(false), 2000); }} style={{background: heroAdded ? T.green : accent,color:'#fff',border:'none',borderRadius:14,padding:'11px 22px',fontSize:13,fontWeight:700,cursor:'pointer',transition:'background 0.25s ease',minWidth:126}}>
+                  {heroAdded ? '✓ Added!' : 'Add to Box →'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Browse + Category Grid */}
+      <div style={{paddingBottom:26}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'0 22px',marginBottom:14}}>
+          <h3 style={{fontFamily:"'Lora',serif",fontSize:17,fontWeight:700,color:T.primary}}>Browse</h3>
+          <span style={{fontSize:12.5,fontWeight:600,color:accent,cursor:'pointer'}}>See all →</span>
+        </div>
+        <CatPills active={activeCat} onChange={setActiveCat} accent={accent} />
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,padding:'14px 20px 0'}}>
+          {products.slice(0,4).map(p => (
+            <ProductCard key={p.id} product={p} cat={activeCat} accent={accent} uid={p.id} />
+          ))}
+        </div>
+      </div>
+
+      {/* Next Delivery */}
+      {showDelivery && (
+        <div style={{padding:'0 20px 8px'}}>
+          <div style={{background:T.surface,borderRadius:22,padding:'20px',border:`1.5px solid ${T.border}`,boxShadow:'0 2px 14px rgba(60,25,8,0.06)'}}>
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:14}}>
+              <div>
+                <p style={{fontSize:10,fontWeight:800,color:accent,letterSpacing:1.4,textTransform:'uppercase',marginBottom:5}}>Your Next Delivery</p>
+                <h3 style={{fontFamily:"'Lora',serif",fontSize:20,fontWeight:700,color:T.primary,lineHeight:1.2,marginBottom:3}}>Thu, May 22</h3>
+                <p style={{fontSize:12,color:T.muted}}>Arrives in 7 days</p>
+              </div>
+              <div style={{background:T.greenBg,borderRadius:100,padding:'5px 12px'}}>
+                <span style={{fontSize:11,fontWeight:700,color:T.green}}>● On Track</span>
+              </div>
+            </div>
+            <div style={{height:4,background:T.chip,borderRadius:4,overflow:'hidden',marginBottom:18}}>
+              <div style={{width:'62%',height:'100%',background:`linear-gradient(90deg,${accent},#E8914A)`,borderRadius:4}} />
+            </div>
+            <div style={{display:'flex',flexDirection:'column',gap:13}}>
+              {deliveryItems.map((item, i) => (
+                <div key={i} style={{display:'flex',alignItems:'center',gap:13}}>
+                  <div style={{width:40,height:40,borderRadius:12,flexShrink:0,background:T.accentLt,border:`1px solid ${T.border}`,display:'flex',alignItems:'center',justifyContent:'center'}}><IcoCoffee /></div>
+                  <div style={{flex:1,minWidth:0}}>
+                    <p style={{fontSize:13,fontWeight:600,color:T.primary,lineHeight:1.3,marginBottom:2}}>{item.name}</p>
+                    <p style={{fontSize:11.5,color:T.muted}}>{item.sub}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <button style={{width:'100%',marginTop:20,background:'transparent',border:`1.5px solid ${T.border}`,borderRadius:14,padding:'13px',fontSize:13.5,fontWeight:700,color:T.primary,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:7}}>
+              <span>📦</span> Track Your Order
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Shop Screen ──────────────────────────────────────────────────
+function ShopScreen({ accent }) {
+  const [activeCat, setActiveCat] = useState('Specialty');
+  const products = CATALOG[activeCat] || [];
+  return (
+    <div style={{background:T.cream,minHeight:'100%',fontFamily:"'Manrope',sans-serif",paddingBottom:16}}>
+      <div style={{padding:'20px 20px 14px'}}>
+        <h2 style={{fontFamily:"'Lora',serif",fontSize:22,fontWeight:700,color:T.primary,marginBottom:14}}>Shop</h2>
+        <div style={{background:T.surface,borderRadius:14,border:`1.5px solid ${T.border}`,padding:'11px 16px',display:'flex',alignItems:'center',gap:10}}>
+          <IcoSearch />
+          <span style={{fontSize:14,color:T.muted}}>Search coffees...</span>
+        </div>
+      </div>
+      <CatPills active={activeCat} onChange={setActiveCat} accent={accent} />
+      <p style={{padding:'12px 22px 4px',fontSize:12,color:T.muted}}>{products.length} coffees in {activeCat}</p>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,padding:'6px 20px 16px'}}>
+        {products.map(p => <ProductCard key={p.id} product={p} cat={activeCat} accent={accent} uid={`sh${p.id}`} />)}
+      </div>
+    </div>
+  );
+}
+
+// ─── Orders Screen ────────────────────────────────────────────────
+function OrdersScreen({ accent }) {
+  const [expanded, setExpanded] = useState(null);
+  return (
+    <div style={{background:T.cream,minHeight:'100%',fontFamily:"'Manrope',sans-serif",paddingBottom:16}}>
+      <div style={{padding:'20px 20px 18px'}}>
+        <h2 style={{fontFamily:"'Lora',serif",fontSize:22,fontWeight:700,color:T.primary,marginBottom:4}}>Orders</h2>
+        <p style={{fontSize:13,color:T.muted}}>Your coffee history</p>
+      </div>
+      {/* Active order */}
+      <div style={{padding:'0 20px 20px'}}>
+        <div style={{background:T.surface,borderRadius:18,padding:'18px',border:`1.5px solid ${accent}44`,boxShadow:`0 4px 20px ${accent}18`}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:12}}>
+            <div>
+              <p style={{fontSize:10,fontWeight:800,color:accent,letterSpacing:1.2,textTransform:'uppercase',marginBottom:4}}>Current Order</p>
+              <h4 style={{fontFamily:"'Lora',serif",fontSize:17,fontWeight:700,color:T.primary}}>May 22 Delivery</h4>
+            </div>
+            <div style={{background:T.greenBg,borderRadius:100,padding:'5px 12px'}}>
+              <span style={{fontSize:11,fontWeight:700,color:T.green}}>● Shipping Soon</span>
+            </div>
+          </div>
+          <div style={{height:4,background:T.chip,borderRadius:4,overflow:'hidden',marginBottom:14}}>
+            <div style={{width:'62%',height:'100%',background:`linear-gradient(90deg,${accent},#E8914A)`,borderRadius:4}} />
+          </div>
+          <p style={{fontSize:12,color:T.muted,marginBottom:14}}>3 items · Estimated: Thu, May 22</p>
+          <button style={{width:'100%',background:accent,color:'#fff',border:'none',borderRadius:12,padding:'12px',fontSize:13,fontWeight:700,cursor:'pointer'}}>📦 Track Order</button>
+        </div>
+      </div>
+      {/* Past orders */}
+      <div style={{padding:'0 20px'}}>
+        <h3 style={{fontFamily:"'Lora',serif",fontSize:15,fontWeight:700,color:T.primary,marginBottom:12}}>Past Orders</h3>
+        <div style={{display:'flex',flexDirection:'column',gap:10}}>
+          {ORDERS.map(o => (
+            <div key={o.id} onClick={() => setExpanded(expanded===o.id ? null : o.id)} style={{background:T.surface,borderRadius:16,padding:'14px 16px',border:`1.5px solid ${T.border}`,cursor:'pointer'}}>
+              <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start'}}>
+                <div>
+                  <p style={{fontSize:13,fontWeight:700,color:T.primary,marginBottom:2}}>{o.date}</p>
+                  <p style={{fontSize:11.5,color:T.muted}}>#{o.id} · {o.items.length} items</p>
+                </div>
+                <div style={{display:'flex',alignItems:'center',gap:8}}>
+                  <span style={{fontFamily:"'Lora',serif",fontSize:15,fontWeight:700,color:accent}}>{o.total}</span>
+                  <div style={{transform:expanded===o.id?'rotate(90deg)':'none',transition:'transform 0.2s'}}><IcoChevron /></div>
+                </div>
+              </div>
+              {expanded===o.id && (
+                <div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${T.border}`}}>
+                  {o.items.map((item, i) => <p key={i} style={{fontSize:12,color:T.muted,marginBottom:4}}>· {item}</p>)}
+                  <div style={{marginTop:8}}><div style={{background:T.greenBg,borderRadius:100,padding:'3px 10px',display:'inline-block'}}><span style={{fontSize:10.5,fontWeight:700,color:T.green}}>✓ Delivered</span></div></div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Profile Screen ───────────────────────────────────────────────
+function ProfileScreen({ userName, accent }) {
+  const initials = userName.slice(0,2).toUpperCase();
+  const stats = [
+    { label:'Coffees Tried', value:'47' },
+    { label:'Total Orders',  value:'12' },
+    { label:'Brew Streak',   value:'23d' },
+  ];
+  const settings = [
+    { label:'Taste Preferences', sub:'Light roast, floral, fruity' },
+    { label:'Subscription Plan',  sub:'Bi-weekly · 2 bags' },
+    { label:'Brew Method',        sub:'Pour Over, Espresso' },
+    { label:'Payment Method',     sub:'Visa ending in 4242' },
+    { label:'Notifications',      sub:'Deliveries, New arrivals' },
+  ];
+  return (
+    <div style={{background:T.cream,minHeight:'100%',fontFamily:"'Manrope',sans-serif",paddingBottom:16}}>
+      <div style={{padding:'24px 20px 20px',textAlign:'center'}}>
+        <div style={{width:72,height:72,borderRadius:36,margin:'0 auto 12px',background:accent,display:'flex',alignItems:'center',justifyContent:'center'}}>
+          <span style={{fontSize:26,fontWeight:800,color:'#fff',fontFamily:"'Lora',serif"}}>{initials}</span>
+        </div>
+        <h2 style={{fontFamily:"'Lora',serif",fontSize:22,fontWeight:700,color:T.primary,marginBottom:3}}>{userName}</h2>
+        <p style={{fontSize:13,color:T.muted}}>Member since March 2024</p>
+        <div style={{display:'flex',justifyContent:'center',gap:6,marginTop:10}}>
+          <div style={{background:T.accentLt,borderRadius:100,padding:'5px 14px'}}><span style={{fontSize:12,fontWeight:700,color:accent}}>☕ Coffee Lover</span></div>
+          <div style={{background:T.greenBg,borderRadius:100,padding:'5px 14px'}}><span style={{fontSize:12,fontWeight:700,color:T.green}}>250 Points</span></div>
+        </div>
+      </div>
+      <div style={{display:'flex',gap:10,padding:'0 20px 20px'}}>
+        {stats.map(s => (
+          <div key={s.label} style={{flex:1,background:T.surface,borderRadius:16,padding:'14px 12px',border:`1.5px solid ${T.border}`,textAlign:'center'}}>
+            <p style={{fontFamily:"'Lora',serif",fontSize:22,fontWeight:700,color:accent,marginBottom:3}}>{s.value}</p>
+            <p style={{fontSize:10.5,color:T.muted,lineHeight:1.4}}>{s.label}</p>
+          </div>
+        ))}
+      </div>
+      <div style={{padding:'0 20px'}}>
+        <h3 style={{fontFamily:"'Lora',serif",fontSize:15,fontWeight:700,color:T.primary,marginBottom:12}}>Settings</h3>
+        <div style={{background:T.surface,borderRadius:18,overflow:'hidden',border:`1.5px solid ${T.border}`}}>
+          {settings.map((s, i) => (
+            <div key={s.label} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'14px 18px',cursor:'pointer',borderBottom:i<settings.length-1?`1px solid ${T.border}`:'none'}}>
+              <div>
+                <p style={{fontSize:13,fontWeight:600,color:T.primary,marginBottom:2}}>{s.label}</p>
+                <p style={{fontSize:11.5,color:T.muted}}>{s.sub}</p>
+              </div>
+              <IcoChevron />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Bottom Nav ───────────────────────────────────────────────────
+function BottomNav({ active, onChange, accent }) {
+  const tabs = [
+    { id:'home',    label:'Home',    Icon:IcoHome },
+    { id:'shop',    label:'Shop',    Icon:IcoShop },
+    { id:'orders',  label:'Orders',  Icon:IcoOrders },
+    { id:'profile', label:'Profile', Icon:IcoProfile },
+  ];
+  return (
+    <div style={{background:'rgba(251,247,242,0.97)',backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',borderTop:`1px solid ${T.border}`,paddingBottom:22}}>
+      <div style={{display:'flex'}}>
+        {tabs.map(({id, label, Icon}) => {
+          const on = active === id;
+          return (
+            <button key={id} onClick={() => onChange(id)} style={{flex:1,border:'none',background:'transparent',padding:'11px 0 7px',cursor:'pointer',display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>
+              <Icon on={on} c={on ? accent : T.muted} />
+              <span style={{fontSize:10,fontWeight:on?700:500,color:on?accent:T.muted,letterSpacing:0.2}}>{label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ─── Tweaks Panel ────────────────────────────────────────────────
+function BrewBotTweaks({ tweaks, setTweak }) {
+  return (
+    <TweaksPanel onClose={() => window.parent.postMessage({type:'__edit_mode_dismissed'},'*')}>
+      <TweakSection title="Profile">
+        <TweakText label="Your Name" value={tweaks.userName} onChange={v => setTweak('userName', v)} />
+        <TweakRadio label="Greeting" value={tweaks.greeting} options={['Good morning','Good afternoon','Good evening']} onChange={v => setTweak('greeting', v)} />
+      </TweakSection>
+      <TweakSection title="Appearance">
+        <TweakColor label="Accent Color" value={tweaks.accentColor} options={['#C4622D','#3D7A55','#7B4F7A','#2B6CB0']} onChange={v => setTweak('accentColor', v)} />
+      </TweakSection>
+      <TweakSection title="Home Screen">
+        <TweakToggle label="Show Featured Card"    value={tweaks.showFeatured} onChange={v => setTweak('showFeatured', v)} />
+        <TweakToggle label="Show Delivery Section" value={tweaks.showDelivery} onChange={v => setTweak('showDelivery', v)} />
+      </TweakSection>
+      <TweakSection title="Subscription">
+        <TweakRadio label="Frequency" value={tweaks.subscriptionFreq} options={['Weekly','Bi-weekly','Monthly']} onChange={v => setTweak('subscriptionFreq', v)} />
+        <TweakSelect label="Coffee Strength" value={tweaks.coffeeStrength} options={['Mild','Medium','Strong','Bold']} onChange={v => setTweak('coffeeStrength', v)} />
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+// ─── Root App ─────────────────────────────────────────────────────
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const [activeTab, setActiveTab] = useState('home');
+  const [notifOpen, setNotifOpen] = useState(false);
+
+  function handleTabChange(id) { setActiveTab(id); setNotifOpen(false); }
+
+  return (
+    <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh'}}>
+      <IOSDevice width={390} height={844}>
+        <div style={{height:'100%',display:'flex',flexDirection:'column',background:T.cream,position:'relative'}}>
+          {notifOpen && <NotificationPanel onClose={() => setNotifOpen(false)} accent={tweaks.accentColor} />}
+          <div style={{flex:1,overflowY:'auto',overflowX:'hidden',paddingTop:66}}>
+            {activeTab==='home'    && <HomeScreen userName={tweaks.userName} greeting={tweaks.greeting} accent={tweaks.accentColor} showFeatured={tweaks.showFeatured} showDelivery={tweaks.showDelivery} onBellClick={() => setNotifOpen(o => !o)} notifOpen={notifOpen} />}
+            {activeTab==='shop'    && <ShopScreen accent={tweaks.accentColor} />}
+            {activeTab==='orders'  && <OrdersScreen accent={tweaks.accentColor} />}
+            {activeTab==='profile' && <ProfileScreen userName={tweaks.userName} accent={tweaks.accentColor} />}
+          </div>
+          <BottomNav active={activeTab} onChange={handleTabChange} accent={tweaks.accentColor} />
+        </div>
+      </IOSDevice>
+      <BrewBotTweaks tweaks={tweaks} setTweak={setTweak} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

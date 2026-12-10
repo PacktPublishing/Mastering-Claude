@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=DM+Sans:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 40px;
+  }
+  .morning {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+  }
+  .score {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    font-size: 120px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #8FAFC8;
+    animation: breathe 0.6s ease-out both;
+  }
+  @keyframes breathe {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0);   }
+  }
+  .sentence {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: rgba(228,224,216,0.70);
+    text-align: center;
+    line-height: 1.6;
+    max-width: 260px;
+  }
+</style>
+</head>
+<body>
+  <div class="morning">
+    <div class="score">84</div>
+    <div class="sentence">Your HRV was above your 28-day average. Body is ready.</div>
+  </div>
+</body>
+</html>

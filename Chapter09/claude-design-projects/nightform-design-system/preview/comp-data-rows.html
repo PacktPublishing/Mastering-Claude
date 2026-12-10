@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    padding: 20px 24px;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .data-card {
+    background: #141824;
+    border: 0.5px solid rgba(228,224,216,0.10);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 360px;
+    overflow: hidden;
+  }
+  .data-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 0.5px solid rgba(228,224,216,0.08);
+  }
+  .data-row:last-child { border-bottom: none; }
+  .data-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: rgba(228,224,216,0.35);
+    flex: 1;
+  }
+  .data-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #E4E0D8;
+    letter-spacing: 0.02em;
+  }
+  .data-unit {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(228,224,216,0.30);
+    margin-left: 4px;
+  }
+  .data-delta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #3D90BE;
+    margin-left: 10px;
+  }
+  .data-delta.down { color: #C03535; }
+</style>
+</head>
+<body>
+  <div class="data-card">
+    <div class="data-row">
+      <div class="data-key">HRV</div>
+      <div class="data-val">62<span class="data-unit">ms</span></div>
+      <div class="data-delta">↑ +4</div>
+    </div>
+    <div class="data-row">
+      <div class="data-key">Resting HR</div>
+      <div class="data-val">48<span class="data-unit">bpm</span></div>
+      <div class="data-delta">→ 0</div>
+    </div>
+    <div class="data-row">
+      <div class="data-key">SpO₂</div>
+      <div class="data-val">97<span class="data-unit">%</span></div>
+      <div class="data-delta">→ 0</div>
+    </div>
+    <div class="data-row">
+      <div class="data-key">Skin Temp</div>
+      <div class="data-val">36.4<span class="data-unit">°C</span></div>
+      <div class="data-delta down">↓ −0.3</div>
+    </div>
+    <div class="data-row">
+      <div class="data-key">Sleep</div>
+      <div class="data-val">7h 42m</div>
+      <div class="data-delta">↑ +22m</div>
+    </div>
+  </div>
+</body>
+</html>

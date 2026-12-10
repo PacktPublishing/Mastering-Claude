@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Origins — loam</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='5' fill='%23D4A437'/></svg>" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .map-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--mist);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .map-frame svg { width: 100%; height: 100%; display: block; }
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+    }
+    .map-pin .dot {
+      width: 14px; height: 14px;
+      border-radius: 999px;
+      background: var(--jade);
+      box-shadow: 0 0 0 4px rgba(31,157,90,0.16);
+      position: relative;
+    }
+    .map-pin .dot::after {
+      content: '';
+      position: absolute; inset: -4px;
+      border-radius: 999px;
+      border: 0.5px solid var(--jade);
+      animation: pulseRing 2.4s ease-out infinite;
+    }
+    .map-pin .label {
+      position: absolute;
+      top: 22px; left: 50%; transform: translateX(-50%);
+      background: var(--paper);
+      border: 0.5px solid var(--hairline);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .region-card {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+      padding: clamp(48px, 6vw, 80px) 0;
+      border-top: 0.5px solid var(--hairline);
+    }
+    .region-card:last-child { border-bottom: 0.5px solid var(--hairline); }
+    .region-card.reverse { grid-template-columns: 1.3fr 1fr; }
+    .region-card.reverse .region-body { order: 2; }
+    .region-card.reverse .region-plate { order: 1; }
+    @media (max-width: 880px) {
+      .region-card, .region-card.reverse { grid-template-columns: 1fr; }
+      .region-card.reverse .region-body, .region-card.reverse .region-plate { order: initial; }
+    }
+    .region-plate {
+      aspect-ratio: 4 / 5;
+      background: var(--mist);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .region-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 78px;
+      color: var(--jade);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .region-card h2 { font-size: clamp(40px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.04em; }
+    .region-data {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px 32px;
+      padding: 24px 0;
+      border-top: 0.5px solid var(--hairline);
+      border-bottom: 0.5px solid var(--hairline);
+      margin: 32px 0;
+    }
+    .region-data .item .label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ash); }
+    .region-data .item .value { font-size: 17px; font-weight: 500; color: var(--ink); margin-top: 4px; letter-spacing: -0.01em; }
+  </style>
+</head>
+<body>
+
+  <div data-partial="nav" data-current="origins"></div>
+
+  <main>
+
+    <section style="padding-top: 56px; padding-bottom: 48px;">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">loam</a><span class="sep">/</span><span>Origins</span>
+        </div>
+        <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end;">
+          <div>
+            <span class="eyebrow">Three regions · Nine growers</span>
+            <h1 style="margin-top:16px; font-size: clamp(48px, 6vw, 78px); line-height: 1.0; letter-spacing: -0.045em; font-weight: 500;">
+              Where the leaves <br><span class="italic-serif" style="color:var(--jade); font-weight:400;">come from.</span>
+            </h1>
+          </div>
+          <p class="body-l" style="max-width: 480px;">
+            Every tin we sell ties back to one of three regions, one of nine growers, one of a few dozen plots no larger than a city block. Here they are, on a map.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section style="padding-bottom: 32px;">
+      <div class="container">
+        <div class="map-frame">
+          <!-- Simplified Asia outline -->
+          <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="0.7" fill="#3F3F46" opacity="0.18"/>
+              </pattern>
+            </defs>
+            <rect width="1600" height="900" fill="url(#dots)"/>
+            <!-- coast guide lines (abstract) -->
+            <g stroke="#3F3F46" stroke-width="0.5" fill="none" opacity="0.35">
+              <path d="M200 450 Q300 380 420 400 Q550 420 620 480 Q680 540 700 620 Q720 700 800 720 Q900 740 1000 700 Q1100 660 1180 600 Q1240 540 1280 480 Q1320 420 1360 380"/>
+              <path d="M820 280 Q900 320 970 360 Q1040 400 1080 460"/>
+              <path d="M1300 380 Q1340 420 1380 480 Q1410 540 1400 600 Q1390 660 1340 700"/>
+            </g>
+            <!-- labels -->
+            <g font-family="Geist, sans-serif" font-size="14" fill="#71717A" letter-spacing="2.5">
+              <text x="700" y="540" opacity="0.6">EAST CHINA SEA</text>
+              <text x="1080" y="700" opacity="0.6">PACIFIC OCEAN</text>
+              <text x="400" y="480" opacity="0.6">MAINLAND</text>
+            </g>
+          </svg>
+
+          <!-- pins -->
+          <div class="map-pin" style="left: 78%; top: 36%;" title="Uji, Japan">
+            <div class="dot"></div>
+            <div class="label">01 · Uji</div>
+          </div>
+          <div class="map-pin" style="left: 70%; top: 60%;" title="Alishan, Taiwan">
+            <div class="dot"></div>
+            <div class="label">02 · Alishan</div>
+          </div>
+          <div class="map-pin" style="left: 48%; top: 55%;" title="Yunnan, China">
+            <div class="dot"></div>
+            <div class="label">03 · Yunnan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Region detail cards -->
+    <section style="padding-top: 32px; padding-bottom: 64px;">
+      <div class="container">
+
+        <article class="region-card">
+          <div class="region-body">
+            <div class="region-num">01.</div>
+            <span class="eyebrow" style="margin-top: 16px; display:block;">Japan</span>
+            <h2 style="margin-top:12px;">Uji.</h2>
+            <p class="body-l" style="margin-top:20px;">
+              Shaded fields, glass-green tea. The Tanaka family has farmed two hectares in southern Uji for five generations. Spring 2026 yielded 38 kilos. We bought it all.
+            </p>
+            <div class="region-data">
+              <div class="item"><div class="label">Coordinates</div><div class="value">34.88°N · 135.79°E</div></div>
+              <div class="item"><div class="label">Altitude</div><div class="value">280 metres</div></div>
+              <div class="item"><div class="label">Grower</div><div class="value">Tanaka family</div></div>
+              <div class="item"><div class="label">Plot size</div><div class="value">2.0 ha</div></div>
+              <div class="item"><div class="label">Cultivars</div><div class="value">Saemidori, Yabukita</div></div>
+              <div class="item"><div class="label">Teas</div><div class="value">Gyokuro · Sencha · Kabusecha</div></div>
+            </div>
+            <a href="shop.html?cat=green" class="btn btn-outline">Shop teas from Uji →</a>
+          </div>
+          <div class="region-plate">
+            <div class="placeholder-stripes"></div>
+            <div style="position:absolute; top:18px; left:18px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ash);">Photo · Tanaka field, May</div>
+            <div class="tea-illustration"><svg viewBox="0 0 100 100"><path d="M10 75 L25 30 L40 75 M40 75 L55 30 L70 75 M70 75 L85 30 L100 75" fill="none" stroke="#1F9D5A" stroke-width="0.5"/></svg></div>
+          </div>
+        </article>
+
+        <article class="region-card reverse">
+          <div class="region-plate">
+            <div class="placeholder-stripes"></div>
+            <div style="position:absolute; top:18px; left:18px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ash);">Photo · Alishan, dawn</div>
+            <div class="tea-illustration"><svg viewBox="0 0 100 100"><path d="M0 80 L20 40 L40 60 L60 30 L80 50 L100 35" fill="none" stroke="#1F9D5A" stroke-width="0.5"/></svg></div>
+          </div>
+          <div class="region-body">
+            <div class="region-num">02.</div>
+            <span class="eyebrow" style="margin-top: 16px; display:block;">Taiwan</span>
+            <h2 style="margin-top:12px;">Alishan.</h2>
+            <p class="body-l" style="margin-top:20px;">
+              Cloud forest at 1,400 metres. Mornings are cold; the leaves grow slow and thick. The Lin and Huang families share twenty hectares between them; they roast everything by charcoal.
+            </p>
+            <div class="region-data">
+              <div class="item"><div class="label">Coordinates</div><div class="value">23.51°N · 120.80°E</div></div>
+              <div class="item"><div class="label">Altitude</div><div class="value">1,400 metres</div></div>
+              <div class="item"><div class="label">Growers</div><div class="value">Lin, Huang, Chen</div></div>
+              <div class="item"><div class="label">Plot size</div><div class="value">20 ha (combined)</div></div>
+              <div class="item"><div class="label">Cultivars</div><div class="value">Qingxin, Jin Xuan</div></div>
+              <div class="item"><div class="label">Teas</div><div class="value">High-mountain oolong · Dongding</div></div>
+            </div>
+            <a href="shop.html?cat=oolong" class="btn btn-outline">Shop teas from Alishan →</a>
+          </div>
+        </article>
+
+        <article class="region-card">
+          <div class="region-body">
+            <div class="region-num">03.</div>
+            <span class="eyebrow" style="margin-top: 16px; display:block;">China</span>
+            <h2 style="margin-top:12px;">Yunnan.</h2>
+            <p class="body-l" style="margin-top:20px;">
+              Ancient trees, four hundred years on. The Bai grow tea on forest land they don't own — they tend it under a customary arrangement that predates anyone trying to write it down. The cups taste of patience.
+            </p>
+            <div class="region-data">
+              <div class="item"><div class="label">Coordinates</div><div class="value">25.04°N · 102.71°E</div></div>
+              <div class="item"><div class="label">Altitude</div><div class="value">1,600–1,800 metres</div></div>
+              <div class="item"><div class="label">Growers</div><div class="value">Bai, Yang, Wu families</div></div>
+              <div class="item"><div class="label">Tree age</div><div class="value">200–600 years</div></div>
+              <div class="item"><div class="label">Variety</div><div class="value">Camellia sinensis assamica</div></div>
+              <div class="item"><div class="label">Teas</div><div class="value">Black · Pu-erh · Sun-dried white</div></div>
+            </div>
+            <a href="shop.html?cat=black" class="btn btn-outline">Shop teas from Yunnan →</a>
+          </div>
+          <div class="region-plate">
+            <div class="placeholder-stripes"></div>
+            <div style="position:absolute; top:18px; left:18px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ash);">Photo · ancient tea tree, Jingmai</div>
+            <div class="tea-illustration"><svg viewBox="0 0 100 100"><path d="M50 90 L50 30 M50 30 Q35 25 30 40 M50 30 Q65 25 70 40 M50 50 Q35 45 30 60 M50 50 Q65 45 70 60" fill="none" stroke="#1F9D5A" stroke-width="0.5"/></svg></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div data-partial="footer"></div>
+  <script src="partials.js"></script>
+</body>
+</html>

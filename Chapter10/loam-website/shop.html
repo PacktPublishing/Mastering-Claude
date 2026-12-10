@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop — loam</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='5' fill='%23D4A437'/></svg>" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div data-partial="nav" data-current="shop"></div>
+
+  <main>
+    <!-- header -->
+    <section style="padding-top: 56px; padding-bottom: 24px;">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">loam</a>
+          <span class="sep">/</span>
+          <span>Shop</span>
+        </div>
+        <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end;">
+          <div>
+            <span class="eyebrow">24 teas · 9 growers</span>
+            <h1 style="margin-top:16px; font-size: clamp(48px, 6vw, 72px); line-height: 1.0; letter-spacing: -0.045em; font-weight: 500;">The full collection.</h1>
+          </div>
+          <p class="body-l" style="max-width: 480px;">
+            Every tea on this page is sealed within a week of harvest. Sorted by drop date; filter to taste. Spring 2026 flush ships from Monday.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- filter bar -->
+    <section>
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="label">Type</span>
+            <button class="chip active">All</button>
+            <button class="chip">Green</button>
+            <button class="chip">Oolong</button>
+            <button class="chip">Black</button>
+            <button class="chip">Pu-erh</button>
+            <button class="chip">Herbal</button>
+          </div>
+          <div class="filter-group">
+            <span class="label">Origin</span>
+            <button class="chip">Japan</button>
+            <button class="chip">Taiwan</button>
+            <button class="chip">China</button>
+          </div>
+          <div class="filter-group">
+            <span class="label">Caffeine</span>
+            <button class="chip">High</button>
+            <button class="chip">Medium</button>
+            <button class="chip">Low</button>
+            <button class="chip">None</button>
+          </div>
+          <div class="filter-results">24 teas · sort: drop date ↓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- product grid -->
+    <section style="padding-bottom: 96px;">
+      <div class="container">
+        <div class="product-grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- subscribe -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter">
+          <div>
+            <span class="eyebrow" style="color:var(--ash)">Subscribe &amp; save</span>
+            <h2 style="margin-top:16px;">Quarterly tin. <span class="italic-serif" style="color:var(--jade)">Fresh from the field.</span></h2>
+            <p class="sub">A 50g tin of our pick of the season, four times a year. Cancel any time. $24/quarter, shipping included.</p>
+          </div>
+          <div>
+            <a href="#" class="btn btn-gold">Subscribe &amp; save</a>
+            <div class="fine" style="margin-top:18px;">Next ship date · Mon, 25 May · Spring flush</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-partial="footer"></div>
+
+  <script src="partials.js"></script>
+
+  <script>
+    // populate product grid from data
+    const products = [
+      { name: 'High-mountain oolong',  origin: 'Alishan, Taiwan · 1,400m',     notes: 'Honey, orchid, mountain air.',           price: 32, tag: { type:'jade', label:'New harvest' }, color:'#D4A437' },
+      { name: 'Gyokuro',               origin: 'Uji, Japan · Shaded 20 days',  notes: 'Sweet, marine, glassy.',                 price: 44, tag: { type:'gold', label:"Editor's pick" }, color:'#7AA85E' },
+      { name: 'Ancient tree black',    origin: 'Yunnan, China · Wild forest',  notes: 'Cocoa, dried fig, leather.',             price: 28, tag: { type:'neutral', label:'Limited · 40 tins' }, color:'#6B3E2B' },
+      { name: 'Tieguanyin',            origin: 'Anxi, Fujian · Charcoal roast',notes: 'Toasted, floral, mineral.',              price: 26, tag: null, color:'#C49A4E' },
+      { name: 'Kabusecha',             origin: 'Wazuka, Japan · Half-shaded',   notes: 'Soft umami. Less of everything.',        price: 36, tag: null, color:'#92B26B' },
+      { name: 'Dongding oolong',       origin: 'Lugu, Taiwan · Medium roast',   notes: 'Caramel, baked apple, woodsmoke.',       price: 30, tag: null, color:'#A87142' },
+      { name: 'Sun-dried white',       origin: 'Jingmai, Yunnan · 600-year trees', notes: 'Apricot, hay, river stone.',         price: 38, tag: { type:'jade', label:'New harvest' }, color:'#E2D4A8' },
+      { name: 'Sencha, first flush',   origin: 'Shizuoka, Japan',               notes: 'Cut grass, lemon zest, kelp.',           price: 22, tag: null, color:'#8FB060' },
+      { name: 'Bai Hao Yinzhen',       origin: 'Fuding, Fujian',                notes: 'White peach, honeycomb.',                price: 42, tag: { type:'gold', label:"Editor's pick" }, color:'#DCD2BE' },
+      { name: 'Phoenix Dancong',       origin: 'Wudong, Guangdong',             notes: 'Lychee, gardenia, mineral finish.',      price: 34, tag: null, color:'#B58145' },
+      { name: 'Aged shou pu-erh',      origin: 'Menghai, Yunnan · 2009',        notes: 'Earth, date, wet stone.',                price: 48, tag: { type:'neutral', label:'15 years aged' }, color:'#4A2E1F' },
+      { name: 'Hojicha, late roast',   origin: 'Kyoto, Japan',                  notes: 'Toasted rice, brown sugar.',             price: 18, tag: null, color:'#7E4926' }
+    ];
+
+    function card(p) {
+      const tag = p.tag ? `<div class="tag-row"><span class="tag tag-${p.tag.type}">${p.tag.label}</span></div>` : '';
+      return `
+        <a href="product.html" class="product-card">
+          <div class="plate">
+            <div class="placeholder-stripes"></div>
+            ${tag}
+            <button class="quick-add" aria-label="Quick add">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 3v10M3 8h10"/></svg>
+            </button>
+            <div class="tea-illustration" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="55" r="22" fill="none" stroke="#1F9D5A" stroke-width="0.8"/>
+                <circle cx="50" cy="55" r="14" fill="${p.color}" opacity="0.85"/>
+              </svg>
+            </div>
+          </div>
+          <div class="content">
+            <div class="origin">${p.origin}</div>
+            <div class="meta">
+              <div class="name">${p.name}</div>
+              <div class="price">$${p.price}</div>
+            </div>
+            <div class="notes">${p.notes}</div>
+          </div>
+        </a>`;
+    }
+    document.getElementById('grid').innerHTML = products.map(card).join('');
+
+    // chip toggle
+    document.querySelectorAll('.filter-group .chip').forEach(c => {
+      c.addEventListener('click', () => {
+        const group = c.parentElement;
+        group.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

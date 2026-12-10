@@ -1,0 +1,40 @@
+CHART DATA TABLES (DO NOT EDIT),,,,,
+Region Summary,,,,,
+Region,Revenue,Profit,,,
+North,"THB37,657","THB17,170",,,
+East,"THB32,806","THB14,700",,,
+South,"THB23,378","THB10,440",,,
+West,"THB21,945","THB10,628",,,
+,,,,,
+Category Summary,,,,,
+Category,Revenue,,,,
+Electronics,"THB81,854",,,,
+Accessories,"THB16,996",,,,
+Office,"THB16,936",,,,
+,,,,,
+Monthly Trend,,,,,
+Month,Revenue,Profit,,,
+January,"THB17,937","THB8,158",,,
+February,"THB23,347","THB10,730",,,
+March,"THB35,557","THB16,020",,,
+April,"THB38,946","THB18,030",,,
+,,,,,
+Salesperson Summary,,,,,
+Salesperson,Revenue,Profit,Units,,
+Alice Johnson,"THB30,959","THB13,820",150,,
+Bob Martinez,"THB23,378","THB10,440",209,,
+Carol White,"THB4,719","THB2,360",118,,
+David Kim,"THB5,529","THB2,420",79,,
+Emma Thompson,"THB6,699","THB3,350",134,,
+Grace Lee,"THB28,087","THB12,340",262,,
+Henry Brown,"THB16,415","THB8,208",462,,
+,,,,,
+__ TOP SALESPERSON LEADERBOARD,,,,,
+#,Salesperson,Revenue,Profit,Units,Margin
+1,Alice Johnson,"THB30,959","THB13,820",150,44.6%
+2,Grace Lee,"THB28,087","THB12,340",262,43.9%
+3,Bob Martinez,"THB23,378","THB10,440",209,44.7%
+4,Henry Brown,"THB16,415","THB8,208",462,50.0%
+5,Emma Thompson,"THB6,699","THB3,350",134,50.0%
+6,David Kim,"THB5,529","THB2,420",79,43.8%
+7,Carol White,"THB4,719","THB2,360",118,50.0%

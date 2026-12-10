@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 200px;
+    justify-content: center;
+  }
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .mono-specimen {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    color: #E4E0D8;
+    line-height: 1;
+    flex: 1;
+  }
+  .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(228,224,216,0.28);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .divider {
+    height: 0.5px;
+    background: rgba(228,224,216,0.08);
+  }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="mono-specimen" style="font-size:32px; letter-spacing:-0.01em; color:#8FAFC8;">84</div>
+    <div class="meta">32px · Data number</div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div class="mono-specimen" style="font-size:13px; letter-spacing:0.02em; color:rgba(228,224,216,0.80);">HRV 62ms · RHR 48bpm · SpO₂ 97%</div>
+    <div class="meta">13px · Data rows</div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div class="mono-specimen" style="font-size:11px; text-transform:uppercase; letter-spacing:0.10em; color:rgba(228,224,216,0.35);">TRAIN HARD</div>
+    <div class="meta">11px · Label / Caps</div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div class="mono-specimen" style="font-size:11px; text-transform:uppercase; letter-spacing:0.10em; color:rgba(228,224,216,0.35);">MODERATE</div>
+    <div class="meta">11px · Label</div>
+  </div>
+  <div class="divider"></div>
+  <div class="row">
+    <div class="mono-specimen" style="font-size:11px; text-transform:uppercase; letter-spacing:0.10em; color:rgba(228,224,216,0.35);">REST</div>
+    <div class="meta">11px · Label</div>
+  </div>
+</body>
+</html>

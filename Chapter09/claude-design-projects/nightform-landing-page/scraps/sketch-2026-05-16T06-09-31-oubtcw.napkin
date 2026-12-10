@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "created": "2026-05-16T06:09:31.282Z",
+  "modified": "2026-05-16T06:17:19.668Z",
+  "objects": [
+    {
+      "id": "cdttjoy4p",
+      "type": "rect",
+      "x": 390.79618571253224,
+      "y": 115.64075252524492,
+      "width": 914.0864206523729,
+      "height": 817.2712151637447,
+      "data": {
+        "fill": null,
+        "stroke": "#8B2500",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "rkq7sjaqd",
+      "type": "rect",
+      "x": 408.39895034682826,
+      "y": 209.94127735183085,
+      "width": 423.7236915541261,
+      "height": 369.6580573202167,
+      "data": {
+        "fill": null,
+        "stroke": "#8B2500",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "z21t7nwv3",
+      "type": "text",
+      "x": 560.5371304003869,
+      "y": 476.4974275283138,
+      "data": {
+        "content": "Hero Section",
+        "fontSize": 16,
+        "color": "#8B2500",
+        "bold": false
+      },
+      "width": 95,
+      "height": 21
+    },
+    {
+      "id": "il67td2y6",
+      "type": "rect",
+      "x": 843.4387048801447,
+      "y": 211.198617682852,
+      "width": 450.12783850557014,
+      "height": 367.14337665817453,
+      "data": {
+        "fill": null,
+        "stroke": "#8B2500",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "smxlmxvo4",
+      "type": "text",
+      "x": 942.7685910308152,
+      "y": 384.7115833637701,
+      "data": {
+        "content": "hero image/animation",
+        "fontSize": 16,
+        "color": "#8B2500",
+        "bold": false
+      },
+      "width": 184.12435688207825,
+      "height": 21
+    },
+    {
+      "id": "r5k49z9md",
+      "type": "rect",
+      "x": 410.91363100887054,
+      "y": 135.75819782158325,
+      "width": 191.11573031521414,
+      "height": 57.837655226972714,
+      "data": {
+        "fill": null,
+        "stroke": "#8B2500",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "ltd2tgz3o",
+      "type": "text",
+      "x": 454.92054259461065,
+      "y": 157.13298344894272,
+      "data": {
+        "content": "logo",
+        "fontSize": 16,
+        "color": "#8B2500",
+        "bold": false
+      },
+      "width": 32,
+      "height": 21
+    },
+    {
+      "id": "xn8rwp98b",
+      "type": "rect",
+      "x": 618.3747856273596,
+      "y": 135.75819782158325,
+      "width": 671.4197367652916,
+      "height": 57.837655226972714,
+      "data": {
+        "fill": null,
+        "stroke": "#8B2500",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "pkp8r3kme",
+      "type": "text",
+      "x": 785.6010496531719,
+      "y": 159.64766411098503,
+      "data": {
+        "content": "navigation bar",
+        "fontSize": 16,
+        "color": "#8B2500",
+        "bold": false
+      },
+      "width": 103,
+      "height": 21
+    },
+    {
+      "id": "8h0dwato2",
+      "type": "rect",
+      "x": 412.1709713398917,
+      "y": 600.1376328965672,
+      "width": 878.8808913837807,
+      "height": 294.21763745894805,
+      "data": {
+        "fill": null,
+        "stroke": "#8B2500",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "kte0dtftw",
+      "type": "text",
+      "x": 695.0725458196495,
+      "y": 762.3345355982949,
+      "data": {
+        "content": "Body",
+        "fontSize": 16,
+        "color": "#8B2500",
+        "bold": false
+      },
+      "width": 38,
+      "height": 21
+    },
+    {
+      "id": "qya0hk6vi",
+      "type": "rect",
+      "x": 414.685652001934,
+      "y": 901.8993123416421,
+      "width": 875.1088703907174,
+      "height": 22.632125958380584,
+      "data": {
+        "fill": null,
+        "stroke": "#8B2500",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "acakxm5q4",
+      "type": "text",
+      "x": 801.9464739564469,
+      "y": 903.1566526726633,
+      "data": {
+        "content": "footer",
+        "fontSize": 16,
+        "color": "#8B2500",
+        "bold": false
+      },
+      "width": 44,
+      "height": 21
+    },
+    {
+      "id": "5n8v9qvfm",
+      "type": "sticky",
+      "x": 202,
+      "y": 161.999755859375,
+      "width": 150,
+      "height": 150,
+      "data": {
+        "content": "",
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "rvxn5uqe8",
+      "type": "line",
+      "x": 604,
+      "y": 367.999755859375,
+      "endX": 904,
+      "endY": 387.999755859375,
+      "data": {
+        "fill": null,
+        "stroke": "#8B2500",
+        "strokeWidth": 2
+      }
+    }
+  ]
+}

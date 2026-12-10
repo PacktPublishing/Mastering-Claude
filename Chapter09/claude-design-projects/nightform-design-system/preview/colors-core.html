@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0E1A;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 24px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  .swatches {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .swatch-block {
+    height: 56px;
+    border-radius: 4px;
+    border: 0.5px solid rgba(228,224,216,0.10);
+  }
+  .swatch-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(228,224,216,0.55);
+    line-height: 1.4;
+  }
+  .swatch-hex {
+    font-size: 11px;
+    color: rgba(228,224,216,0.35);
+    line-height: 1.2;
+  }
+</style>
+</head>
+<body>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="swatch-block" style="background:#0A0E1A; border-color: rgba(228,224,216,0.18);"></div>
+      <div class="swatch-name">Midnight</div>
+      <div class="swatch-hex">#0A0E1A</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#8FAFC8;"></div>
+      <div class="swatch-name">Halo</div>
+      <div class="swatch-hex">#8FAFC8</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#EDE8DC;"></div>
+      <div class="swatch-name">Moonlight</div>
+      <div class="swatch-hex">#EDE8DC</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#E4E0D8;"></div>
+      <div class="swatch-name">Smoke</div>
+      <div class="swatch-hex">#E4E0D8</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:rgba(228,224,216,0.55);"></div>
+      <div class="swatch-name">Ash</div>
+      <div class="swatch-hex">smoke / 55%</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:rgba(228,224,216,0.30);"></div>
+      <div class="swatch-name">Ember</div>
+      <div class="swatch-hex">smoke / 30%</div>
+    </div>
+  </div>
+</body>
+</html>

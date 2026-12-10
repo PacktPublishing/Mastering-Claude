@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "marketplace": "../stitch-skills/.agents/plugins/marketplace.json",
+  "plugins": [
+    {
+      "name": "stitch-design",
+      "source": "../stitch-skills/plugins/stitch-design",
+      "enabled": true
+    },
+    {
+      "name": "stitch-build",
+      "source": "../stitch-skills/plugins/stitch-build",
+      "enabled": true
+    },
+    {
+      "name": "stitch-utilities",
+      "source": "../stitch-skills/plugins/stitch-utilities",
+      "enabled": true
+    }
+  ],
+  "skills": {
+    "stitch::generate-design":       "../stitch-skills/plugins/stitch-design/skills/generate-design/SKILL.md",
+    "stitch::manage-design-system":  "../stitch-skills/plugins/stitch-design/skills/manage-design-system/SKILL.md",
+    "stitch::code-to-design":        "../stitch-skills/plugins/stitch-design/skills/code-to-design/SKILL.md",
+    "stitch::extract-design-md":     "../stitch-skills/plugins/stitch-design/skills/extract-design-md/SKILL.md",
+    "stitch::extract-static-html":   "../stitch-skills/plugins/stitch-design/skills/extract-static-html/SKILL.md",
+    "stitch::upload-to-stitch":      "../stitch-skills/plugins/stitch-design/skills/upload-to-stitch/SKILL.md",
+    "react-components":              "../stitch-skills/plugins/stitch-build/skills/react-components/SKILL.md",
+    "remotion":                      "../stitch-skills/plugins/stitch-build/skills/remotion/SKILL.md",
+    "shadcn-ui":                     "../stitch-skills/plugins/stitch-build/skills/shadcn-ui/SKILL.md",
+    "design-md":                     "../stitch-skills/plugins/stitch-utilities/skills/design-md/SKILL.md",
+    "enhance-prompt":                "../stitch-skills/plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+    "stitch-loop":                   "../stitch-skills/plugins/stitch-utilities/skills/stitch-loop/SKILL.md",
+    "taste-design":                  "../stitch-skills/plugins/stitch-utilities/skills/taste-design/SKILL.md"
+  }
+}
