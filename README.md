@@ -53,12 +53,12 @@ Placeholders such as `[Your Name]`, `[Your Brand]`, and `Your Brand` mark the pl
 - `diagram-design-skill/` – the diagram design Skill used with Excalidraw
 - `Diagram.excalidraw` – a sample diagram you can open at excalidraw.com
 
-## Bonus Chapter 4 – More Claude Integrations
+## Bonus Chapter 3 – More Claude Integrations
 - `higgsfield-prompt-architect/` and `higgsfield-video-prompt-architect/` – Skills for writing image and video prompts
 - `stitch-project/` – a sample Google Stitch project
 - `video-editing/` – the video editing project. Run `npm install` before use, and add your own footage to `media/raw/`.
 
-## Bonus Chapter 5 – Claude Skills Advanced
+## Bonus Chapter 4 – Claude Skills Advanced
 - `SKILL-template-with-comments.md` – an annotated SKILL.md template for writing your own Skills
 
 ## Notes
